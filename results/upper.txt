@@ -1,0 +1,10 @@
+Upper test at a = 0.7624262932
+Positive slopes 173
+D lower [1.0637134085002951 +/- 8.92e-19]
+w0 lower [0.62554047159328915 +/- 4.71e-18]
+First second moment upper [0.77270571679592816 +/- 1.27e-18]
+Column upper [0.6439657869811701581 +/- 1.15e-21]
+Column strip errors [1.18086e-23 +/- 1.79e-29] [4.39258e-22 +/- 5.61e-29]
+S upper [-5.5564198445222640452e-11 +/- 2.92e-31]
+S upper after unit normalization [-1.42186458043795e-15 +/- 3.11e-30]
+PASS  S_a(m) < -5.55e-11
