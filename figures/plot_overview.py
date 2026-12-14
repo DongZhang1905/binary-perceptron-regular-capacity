@@ -7,8 +7,7 @@ from decimal import Decimal
 import matplotlib as mpl
 mpl.use('Agg')
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch, FancyArrowPatch, PathPatch
-from matplotlib.path import Path as MPath
+from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 
 out = Path(__file__).resolve().parent
 mpl.rcParams.update({'font.family':'DejaVu Serif','mathtext.fontset':'stix',
@@ -22,7 +21,7 @@ lsz, zl = .10, .60
 online = .32747
 # The static value is plotted to the precision of the displayed comparison.
 star = .8330785995
-W, H = 459.36, 306
+W, H = 459.36, 346
 fig = plt.figure(figsize=(W/72, H/72), facecolor='white')
 ax = fig.add_axes((0,0,1,1), xlim=(0,W), ylim=(H,0))
 ax.set_axis_off()
@@ -49,13 +48,6 @@ def heading(y,tag,label):
 def arrow(x,y,xx,yy,c):
     ax.add_patch(FancyArrowPatch((x,y),(xx,yy),arrowstyle='-|>',lw=1.03,
                                  color=c,mutation_scale=9,shrinkA=0,shrinkB=0,zorder=4))
-def elbow(x,y,mid,dest,xx,c):
-    sign=1 if dest>y else -1
-    seq=[(x,y),(mid-5,y),(mid,y),(mid,y+sign*5),(mid,dest-sign*5),
-         (mid,dest),(mid+5,dest)]
-    p=MPath(seq,[1,2,3,3,2,3,3])
-    ax.add_patch(PathPatch(p,fill=False,ec=c,lw=1.05))
-    arrow(mid+5,dest,xx,dest,c)
 
 # Panel (a). Direct labels keep the empirical observation visually distinct.
 heading(9,'(a)','Capacity at zero margin')
@@ -112,31 +104,41 @@ mark(a,125,'o',teal,6.35)
 mark(b,125,'o',teal,6.35,False,1.45)
 txt((a+b)/2,115,'Enlarged interval',9,teal)
 for x,q in [(a,lo),(b,hi)]:txt(x,141,str(q),10.2,ink)
-# Panel (b). Both arguments start at zero expected deficit.
+# Panel (b). The side branches prove opposite inequalities.
 heading(175,'(b)','Proof strategy')
 stroke(123,176,457,176,rule,.57)
-rect(1,214.5,106,62,'#f1f5f7',ec='#becfd8',rad=4)
-txt(54,230,'Projection laws',9.55,ink,bold=True)
-txt(54,244,'of HSS',9.55,ink,bold=True)
-txt(54,261,r'Deficit $d(a)$',9.4,gray)
-for cy,c,fill,sect,step,detail,result,content in [
-    (216,navy,pale,'Sections 3–4','Gaussian repair','Rotate, correct and round','Regular capacity',
-     r'$\alpha_{\rm reg}=\sup\{a:d(a)=0\}$'),
-    (276,teal,aqua,'Sections 5–7','Variance budgets','A single split at $Q$','Deterministic search',
-     'AMP, LP and spectral rounding')]:
-    elbow(107,245.5,120,cy,134,c)
-    txt(207,cy-15,sect,8.8,c,sans=True)
-    txt(207,cy,step,9.85,ink,bold=True)
-    txt(207,cy+14,detail,9.35,gray)
-    arrow(279,cy,295,cy,c)
-    rect(300,cy-25,158,50,fill,rad=4)
-    if c==navy:
-        txt(379,cy-8,result,10.1,c,bold=True)
-        txt(379,cy+9,content,11.5,ink)
-    else:
-        txt(379,cy-13,result,10.1,c,bold=True)
-        txt(379,cy+1,content,9.1,ink)
-        txt(379,cy+13,'on the same matrix',9.1,ink)
+mid = W/2
+rect(155,193,149,55,'#eff3f6',ec='#b3c7d3',rad=4)
+txt(mid,208,'Remaining variance',10.1,ink,bold=True)
+txt(mid,228,r'$\mathsf{R}(a)\quad\alpha_{\mathsf{R}}=\max\{a:\mathsf{R}(a)\}$',11.45,navy)
+for x,head,line,eq,c,fill in [
+    (66,'Attainability','Alternating products','Repair at smaller load',teal,aqua),
+    (393,'Obstruction','Joint spectral bound','Gaussian concentration',navy,pale)]:
+    rect(x-65,193,130,55,fill,rad=4)
+    txt(x,206,head,10.0,c,bold=True)
+    txt(x,221,line,9.22,ink)
+    txt(x,235,eq,9.15,ink)
+arrow(155,220,134,220,teal)
+arrow(304,220,325,220,navy)
+for x,x2,col in [(66,146,teal),(393,313,navy)]:
+    stroke(x,248,x,269,col,.95)
+    arrow(x,269,x2,269,col)
+rect(150,255,159,28,'#163f56',rad=4)
+txt(mid,269,r'$\alpha_{\rm reg}=\alpha_{\mathsf{R}}$',13.5,'white')
+txt(105,258.5,r'$\alpha_{\rm reg}\geq\alpha_{\mathsf{R}}$',10.2,teal)
+txt(354,258.5,r'$\alpha_{\rm reg}\leq\alpha_{\mathsf{R}}$',10.2,navy)
+arrow(mid,283,mid,296,gray)
+rect(155,299,149,44,'#eff3f6',ec='#b3c7d3',rad=4)
+txt(mid,312,'Optimal split',10,ink,bold=True)
+txt(mid,329,r'Switch at $Q$',10.5,gray)
+arrow(155,321,134,321,teal)
+arrow(304,321,325,321,navy)
+for x,head,detail,c,fill in [
+    (66,'Deterministic search','AMP, LP and rounding',teal,aqua),
+    (393,'Numerical bounds','Construction and dual test',navy,pale)]:
+    rect(x-65,299,130,44,fill,rad=4)
+    txt(x,312,head,9.45,c,bold=True)
+    txt(x,329,detail,8.93,ink)
 fig.savefig(out/'overview.pdf',metadata={'Title':'Capacity at zero margin and proof strategy',
     'Creator':'Matplotlib','CreationDate':None,'ModDate':None})
 fig.savefig(out/'overview.png',dpi=300)
