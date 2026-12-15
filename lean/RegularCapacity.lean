@@ -10,6 +10,7 @@ import RegularCapacity.Endpoint.RateEvents
 import RegularCapacity.Endpoint.Rates
 import RegularCapacity.Endpoint.RowLaw
 import RegularCapacity.Entropy.Tail
+import RegularCapacity.GaussianDual.Price
 import RegularCapacity.Heat.Convex
 import RegularCapacity.Initialization.Column
 import RegularCapacity.Initialization.Projection
