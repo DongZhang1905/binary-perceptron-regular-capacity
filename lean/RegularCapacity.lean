@@ -1,6 +1,7 @@
 import RegularCapacity.Bounds.Scalar
 import RegularCapacity.Initialization.Column
 import RegularCapacity.Initialization.Projection
+import RegularCapacity.Spectral.Fixed
 import RegularCapacity.Split.Perturbation
 import RegularCapacity.Stationary.Assemble
 import RegularCapacity.Variance.Retiming

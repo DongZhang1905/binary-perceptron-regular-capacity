@@ -53,35 +53,57 @@ theorem Costs.profile (h : Costs B C) : Profile (C - B) := by
   obtain ⟨hB,hC⟩ := h.shape ha.le hb.le (fun t ht => sub_pos.mp (hp t ht))
   exact hC.sub hB
 
-/-- A single sufficiently cheap tail already places the switch strictly
-before time one. -/
-theorem Costs.switch_bound (h : Costs B C) (tr : Transition (C - B) Q)
+/-- The chord from zero to the switch. First use an endpoint strictly
+before Q, where local monotonicity applies. Continuity then permits Q. -/
+theorem Costs.row_chord (h : Costs B C) (tr : Transition (C - B) Q)
+    {s : ℝ} (hs : s ∈ Icc (0 : ℝ) Q) :
+    (Q-s)*B 0 ≤ (1-s/Q)*B 0 ∧ (1-s/Q)*B 0 ≤ B s ∧ B s ≤ C s := by
+  have hp := tr.range.1
+  have h1 := tr.range.2
+  have hb := h.feasible s ⟨hs.1,hs.2.trans h1⟩
+  have hs0 := hs.1
+  have hsq := hs.2
+  have hfrac : (Q-s)/Q = 1-s/Q := by rw [sub_div,div_self hp.ne']
+  refine ⟨mul_le_mul_of_nonneg_right ?_ h.row_pos.le,?_,hb⟩
+  · rw [← hfrac]
+    rw [le_div_iff₀ hp]
+    exact mul_le_of_le_one_right (sub_nonneg.mpr hsq) h1
+  · rw [← hfrac,div_mul_eq_mul_div,div_le_iff₀ hp]
+    rcases hs0.eq_or_lt with rfl|h0
+    · simp [mul_comm]
+    rcases hsq.eq_or_lt with rfl|ht
+    · simpa [mul_comm] using mul_nonneg (h.nonneg s ⟨hp.le,h1⟩) hp.le
+    have hclosed : IsClosed {t : ℝ | (t-s) * B 0 ≤ B s * t} :=
+      isClosed_le ((continuous_id.sub continuous_const).mul continuous_const)
+        (continuous_const.mul continuous_id)
+    have hsub : Ioo s Q ⊆ {t : ℝ | (t-s) * B 0 ≤ B s * t} := by
+      intro t hst
+      have ht1 := hst.2.le.trans h1
+      have ht0 := hs0.trans hst.1.le
+      have hB := (h.shape le_rfl ht1 fun u hu =>
+        sub_pos.mp (tr.before u ⟨hu.1,hu.2.trans_lt hst.2⟩)).1
+      have hch := hB.neg.secant_mono_aux1 (left_mem_Icc.mpr ht0)
+        (right_mem_Icc.mpr ht0) h0 hst.1
+      simp only [Pi.neg_apply] at hch
+      change (t-s)*B 0 ≤ B s*t
+      linarith [mul_nonneg hs0 (h.nonneg t ⟨ht0,ht1⟩)]
+    have hv := closure_minimal hsub hclosed
+    rw [closure_Ioo ht.ne] at hv
+    exact hv (right_mem_Icc.mpr hsq)
+
+theorem Costs.switch_lt (h : Costs B C) (tr : Transition (C - B) Q)
     {s : ℝ} (hs : s ∈ Ico (0 : ℝ) 1) (hc : C s < (1-s)*B 0/2) :
-    Q ≤ (1+s)/2 := by
-  by_contra! he
-  let t := (1+s)/2
-  have ht : t < Q := he
-  have ht1 := ht.trans_le tr.range.2
-  have hs1 := hs.2
-  have hst : s < t := by unfold t; linarith
-  have hbt := h.nonneg t ⟨hs.1.trans hst.le,ht1.le⟩
-  have hbs := h.nonneg s ⟨hs.1,hs.2.le⟩
-  have hcs := h.feasible s ⟨hs.1,hs.2.le⟩
-  have h0 : 0 < s := hs.1.lt_of_ne (by
-    intro eq
-    rw [← eq] at hc
-    linarith [h.initial,h.row_pos])
-  have hB := (h.shape le_rfl ht1.le fun u hu =>
-    sub_pos.mp (tr.before u ⟨hu.1,hu.2.trans_lt ht⟩)).1
-  have h0t := h0.le.trans hst.le
-  have hch := hB.neg.secant_mono_aux1 (left_mem_Icc.mpr h0t) (right_mem_Icc.mpr h0t) h0 hst
-  simp only [Pi.neg_apply] at hch
-  have hmul := mul_nonneg h0.le hbt
-  have hlin := mul_le_mul_of_nonneg_right ht1.le hbs
-  have htt : t = (1+s)/2 := rfl
-  rw [htt] at hch hlin
+    Q < (1+s)/2 := by
+  rcases le_total Q s with hl|hl
+  · linarith [hs.2]
+  obtain ⟨ha,hb,hd⟩ := h.row_chord tr ⟨hs.1,hl⟩
+  apply lt_of_mul_lt_mul_right _ h.row_pos.le
   linarith
 
+/-- Non-strict form for users of the earlier statement. -/
+theorem Costs.switch_bound (h : Costs B C) (tr : Transition (C - B) Q)
+    {s : ℝ} (hs : s ∈ Ico (0 : ℝ) 1) (hc : C s < (1-s)*B 0/2) :
+    Q ≤ (1+s)/2 := (h.switch_lt tr hs hc).le
 
 /-- In the paper H is twice the binary entropy of (1-s)/2. -/
 theorem Costs.interior_switch (h : Costs B C) {H : ℝ → ℝ}
@@ -98,7 +120,7 @@ theorem Costs.interior_switch (h : Costs B C) {H : ℝ → ℝ}
     apply lt_of_le_of_lt (htail s hsi)
     rw [mul_div_assoc]
     exact mul_lt_mul_of_pos_left he (sub_pos.mpr hsi.2)
-  have hq1 := (h.switch_bound hq hsi hc).trans_lt (show (1+s)/2 < 1 by linarith [hsi.2])
+  have hq1 := (h.switch_lt hq hsi hc).trans (show (1+s)/2 < 1 by linarith [hsi.2])
   exact ⟨q,⟨⟨hq.range.1,hq1⟩,hq⟩,fun r hr => huniq r hr.2⟩
 
 

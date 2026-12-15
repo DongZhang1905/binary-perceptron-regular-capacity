@@ -13,7 +13,8 @@ network connection or external data set is needed to run the checks.
 
 The [Lean library](lean/README.md) checks selected parts of the paper,
 including the stationary profile, alternating initialization, the single
-transition argument and finite-grid retiming. Its proof guide lists the
+transition argument, finite-grid retiming and the deterministic parts
+of the joint spectral inequality. Its proof guide lists the
 hypotheses and the results that remain to be formalized. The two numerical
 checks below run independently of Lean.
 
