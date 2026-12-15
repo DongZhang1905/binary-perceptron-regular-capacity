@@ -204,6 +204,10 @@ The proof works directly with terminal corrections. No switch theorem or stochas
 
 - [Unit](RegularCapacity/Retiming/Unit.lean) proves prefix substitution for a cumulative parameter that may have plateaus, using equality of the two weighted preimages up to null sets. [Parameter](RegularCapacity/Retiming/Parameter.lean) composes weak equations with that clock.
 - [Normalized](RegularCapacity/Retiming/Normalized.lean) matches the original affinity with a unit-mass clock and includes the zero-budget case. [Length](RegularCapacity/Retiming/Length.lean) bounds the integrated amplitude of **any** unit-interval comparison path between the two endpoint laws by the square root of the original budget. Equality forces constant amplitude almost everywhere on the comparison path.
+### Analytic tools for Gaussian couplings
+
+- [Kernel](RegularCapacity/Heat/Kernel.lean), [Envelope](RegularCapacity/Heat/Envelope.lean), [Growth](RegularCapacity/Heat/Growth.lean) and [Regular](RegularCapacity/Heat/Regular.lean) bound the kernel and its first two spatial derivatives and variance derivative on compact parameter ranges away from zero variance. [Continuity](RegularCapacity/Heat/Continuity.lean) and [Derivatives](RegularCapacity/Heat/Derivatives.lean) establish joint continuity and the heat equation under the integral for measurable payoffs of at most quadratic growth.
+- [Normal](RegularCapacity/Heat/Normal.lean) changes variables to a standard normal. [Contraction](RegularCapacity/Heat/Contraction.lean) and [Convex](RegularCapacity/Heat/Convex.lean) prove the Lipschitz, scale, Jensen and curvature bounds for convex Lipschitz payoffs.
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
