@@ -9,6 +9,14 @@ the martingale test and the error estimates for the quadratures.
 Both programs use fixed integer data. No parameter search, random seed,
 network connection or external data set is needed to run the checks.
 
+## Lean proofs
+
+The [Lean library](lean/README.md) checks selected parts of the paper,
+including the stationary profile, alternating initialization, the single
+transition argument and finite-grid retiming. Its proof guide lists the
+hypotheses and the results that remain to be formalized. The two numerical
+checks below run independently of Lean.
+
 ## Run both checks
 
 Start in the directory containing this README. In the paper source archive

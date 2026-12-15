@@ -1,0 +1,10 @@
+import RegularCapacity.Bounds.Scalar
+import RegularCapacity.Initialization.Column
+import RegularCapacity.Initialization.Projection
+import RegularCapacity.Split.Perturbation
+import RegularCapacity.Stationary.Assemble
+import RegularCapacity.Variance.Retiming
+import RegularCapacity.Variance.Speed
+
+/-! Lean proofs of selected components of the regular capacity argument.
+See README.md for the mathematical scope and the hypotheses of each part. -/
