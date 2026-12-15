@@ -143,6 +143,11 @@ The numerical lower bound uses a different path.
 
 - [Mixtures](RegularCapacity/Positive/Mixtures.lean), [Densities](RegularCapacity/Positive/Densities.lean) and [Weights](RegularCapacity/Positive/Weights.lean) construct elementary probability measures and integrate the two rate densities by parts.
 - [Path](RegularCapacity/Positive/Path.lean) and [Equation](RegularCapacity/Positive/Equation.lean) verify a quadratic interpolation between the origin and the balanced signs. [Affinity](RegularCapacity/Positive/Affinity.lean) and [Budget](RegularCapacity/Positive/Budget.lean) prove $h(t)^2\ge (3/5)t(1-t)$ and $\int_r^1 h(t)^2\,dt \ge (1-r)^2/10$.
+### A positive feasible load and an attained threshold
+
+- [Gaussian](RegularCapacity/Positive/Gaussian.lean) derives the sixth Gaussian moment from the moment-generating function. [Times](RegularCapacity/Positive/Times.lean) and [Increments](RegularCapacity/Positive/Increments.lean) use $t_i=1-16^{-i}$ and pay the larger of $2^{-i}$ and the negative Brownian increment. The excess over the deterministic level has $L^2$ norm at most $4\cdot 16^{-i}$.
+- [Predictions](RegularCapacity/Positive/Predictions.lean), [Corrections](RegularCapacity/Positive/Corrections.lean) and [Deficit](RegularCapacity/Positive/Deficit.lean) give a uniform norm bound of 7, prediction error norm at most $80(1-r)$ and a vanishing expected deficit for the finite sums. [Filtration](RegularCapacity/Positive/Filtration.lean) constructs the filtration from the measurable evaluation versions.
+- [Feasible](RegularCapacity/Positive/Feasible.lean) proves feasibility at $1/64000$ and [Attainment](RegularCapacity/Positive/Attainment.lean) proves that the supremum is a positive **maximum** for the Brownian remaining-variance problem. The input is mathlib's `IsPreBrownianReal` on a probability space. This proof uses neither a Bessel process nor the numerical bounds. The identification of this maximum with the algorithmic threshold is separate.
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
