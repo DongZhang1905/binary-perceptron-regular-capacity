@@ -5,7 +5,7 @@ import RegularCapacity.Projection.Coupling
 /-!
 # One correction increment
 
-Add the larger of a deterministic level and the negative Brownian
+Add the larger of a deterministic level divided by δ and the negative Brownian
 increment. Only the excess over the level can contribute to an
 unrevealed prediction error.
 -/
@@ -32,20 +32,20 @@ variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasu
 variable {B : NNReal → Ω → ℝ}
 
 def increment (B : NNReal → Ω → ℝ) (n : ℕ) := B (clock (n+1)) - B (clock n)
-def pay (B : NNReal → Ω → ℝ) (n : ℕ) (ω : Ω) := max (level n) (-increment B n ω)
+def pay (B : NNReal → Ω → ℝ) (δ : ℝ) (n : ℕ) (ω : Ω) := max (level n/δ) (-increment B n ω)
 
 omit [IsProbabilityMeasure μ] in
 theorem inc_law (H : IsPreBrownianReal B μ) (n : ℕ) :
     HasLaw (increment B n) (gaussianReal 0 (nndist (clock (n+1) : ℝ) (clock n : ℝ))) μ :=
   H.hasLaw_sub _ _
 
-theorem pay_sq (H : IsPreBrownianReal B μ) (n : ℕ) : MemLp (pay B n) 2 μ :=
-  (memLp_const (level n)).sup ((inc_law H n).hasGaussianLaw.memLp (by norm_num)).neg
+theorem pay_sq (H : IsPreBrownianReal B μ) (δ : ℝ) (n : ℕ) : MemLp (pay B δ n) 2 μ :=
+  (memLp_const (level n/δ)).sup ((inc_law H n).hasGaussianLaw.memLp (by norm_num)).neg
 
-def step (H : IsPreBrownianReal B μ) (n : ℕ) : Lp ℝ 2 μ := (pay_sq H n).toLp _
+def step (H : IsPreBrownianReal B μ) (δ : ℝ) (n : ℕ) : Lp ℝ 2 μ := (pay_sq H δ n).toLp _
 
-theorem step_ae (H : IsPreBrownianReal B μ) (n : ℕ) :
-    ⇑(step H n) =ᵐ[μ] pay B n := (pay_sq H n).coeFn_toLp
+theorem step_ae (H : IsPreBrownianReal B μ) (δ : ℝ) (n : ℕ) :
+    ⇑(step H δ n) =ᵐ[μ] pay B δ n := (pay_sq H δ n).coeFn_toLp
 
 omit [IsProbabilityMeasure μ] in
 theorem sixth_integrable (H : IsPreBrownianReal B μ) (n : ℕ) :
@@ -64,22 +64,25 @@ theorem sixth_bound (H : IsPreBrownianReal B μ) (n : ℕ) :
   exact hh.le.trans (mul_le_mul_of_nonneg_left
     (pow_le_pow_left₀ (NNReal.coe_nonneg _) (increment_size n) _) (by norm_num))
 
-theorem step_sub (H : IsPreBrownianReal B μ) (n : ℕ) :
-    ‖step H n-Lp.const 2 μ (level n)‖ ≤ 4*width n := by
-  let D := step H n-Lp.const 2 μ (level n)
-  have hb : level n^4 * ‖D‖^2 ≤ 15*width n^3 := by
+theorem step_sub (H : IsPreBrownianReal B μ) {δ : ℝ} (hδ : 0 < δ) (n : ℕ) :
+    ‖step H δ n-Lp.const 2 μ (level n/δ)‖ ≤ δ^2*(4*width n) := by
+  let D := step H δ n-Lp.const 2 μ (level n/δ)
+  have hb : (level n/δ)^4 * ‖D‖^2 ≤ 15*width n^3 := by
     rw [norm_sq,← integral_const_mul]
     apply le_trans _ (sixth_bound H n)
     apply integral_mono_ae ((Lp.memLp D).integrable_sq.const_mul _)
       (sixth_integrable H n)
-    filter_upwards [step_ae H n,Lp.coeFn_const 2 μ (level n),
-      Lp.coeFn_sub (step H n) (Lp.const 2 μ (level n))] with ω he hc hs
+    filter_upwards [step_ae H δ n,Lp.coeFn_const 2 μ (level n/δ),
+      Lp.coeFn_sub (step H δ n) (Lp.const 2 μ (level n/δ))] with ω he hc hs
     dsimp only [D]
     rw [hs,Pi.sub_apply,he,hc,Function.const_apply]
-    exact above_level (level_pos n).le _
-  rw [level_fourth] at hb
-  apply (sq_le_sq₀ (norm_nonneg D) (mul_nonneg (by norm_num) (width_pos n).le)).mp
-  apply le_of_mul_le_mul_left _ (width_pos n)
-  linarith [show 0 ≤ width n^3 from pow_nonneg (width_pos n).le 3]
+    exact above_level (div_nonneg (level_pos n).le hδ.le) _
+  have hw := width_pos n
+  rw [div_pow,level_fourth] at hb
+  apply (sq_le_sq₀ (norm_nonneg D) (by positivity : 0 ≤ δ^2*(4*width n))).mp
+  apply le_of_mul_le_mul_left _ (by positivity : 0 < width n / δ^4)
+  apply hb.trans
+  field_simp
+  norm_num
 end RegularCapacity.Positive
 end

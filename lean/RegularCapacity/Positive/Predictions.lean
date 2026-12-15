@@ -40,33 +40,33 @@ variable {F : Information Ω} {B : NNReal → Ω → ℝ}
 def Reveals (μ : Measure Ω) (F : Information Ω) (B : NNReal → Ω → ℝ) : Prop :=
   ∀ (r : ℝ) (t : NNReal), (t:ℝ) ≤ r → AEStronglyMeasurable[F.sigma r] (B t) μ
 
-theorem step_bound (H : IsPreBrownianReal B μ) (n : ℕ) :
-    ‖step H n‖ ≤ level n+4*width n := by
-  have hc : ‖Lp.const 2 μ (level n)‖ = level n := by
-    rw [Lp.norm_const _ _ _ (by norm_num),Real.norm_eq_abs,abs_of_pos (level_pos n)]
+theorem step_bound (H : IsPreBrownianReal B μ) {δ : ℝ} (hδ : 0 < δ) (n : ℕ) :
+    ‖step H δ n‖ ≤ level n/δ+δ^2*(4*width n) := by
+  have hc : ‖Lp.const 2 μ (level n/δ)‖ = level n/δ := by
+    rw [Lp.norm_const _ _ _ (by norm_num),Real.norm_eq_abs,abs_of_pos (div_pos (level_pos n) hδ)]
     simp [Measure.real]
-  exact (norm_le_norm_sub_add (step H n) (Lp.const 2 μ (level n))).trans
-    (by rw [hc,add_comm]; exact add_le_add le_rfl (step_sub H n))
+  exact (norm_le_norm_sub_add (step H δ n) (Lp.const 2 μ (level n/δ))).trans
+    (by rw [hc,add_comm]; exact add_le_add le_rfl (step_sub H hδ n))
 
 theorem known (H : IsPreBrownianReal B μ) (hf : Reveals μ F B)
-    (n : ℕ) {r : ℝ} (hr : instant (n+1) ≤ r) :
-    (F.past μ).residual r (step H n) = 0 := by
+    (δ : ℝ) (n : ℕ) {r : ℝ} (hr : instant (n+1) ≤ r) :
+    (F.past μ).residual r (step H δ n) = 0 := by
   have hi := (hf r (clock (n+1)) hr).sub (hf r (clock n) ((ordered n).trans hr))
-  have hp : AEStronglyMeasurable[F.sigma r] (pay B n) μ := by
+  have hp : AEStronglyMeasurable[F.sigma r] (pay B δ n) μ := by
     obtain ⟨g,hg,he⟩ := hi
     let _ : MeasurableSpace Ω := F.sigma r
-    refine ⟨_,(stronglyMeasurable_const (b := level n)).sup hg.neg,?_⟩
+    refine ⟨_,(stronglyMeasurable_const (b := level n/δ)).sup hg.neg,?_⟩
     filter_upwards [he] with ω hω
-    exact congrArg (fun x : ℝ => max (level n) (-x)) hω
-  have hm : step H n ∈ (F.past μ).space r :=
-    mem_lpMeas_iff_aestronglyMeasurable.mpr (hp.congr (step_ae H n).symm)
+    exact congrArg (fun x : ℝ => max (level n/δ) (-x)) hω
+  have hm : step H δ n ∈ (F.past μ).space r :=
+    mem_lpMeas_iff_aestronglyMeasurable.mpr (hp.congr (step_ae H δ n).symm)
   rw [Past.residual,Past.predict,Submodule.starProjection_eq_self_iff.mpr hm,sub_self]
 
-theorem residual_step (H : IsPreBrownianReal B μ) (F : Information Ω) (n : ℕ) (r : ℝ) :
-    ‖(F.past μ).residual r (step H n)‖ ≤ 4*width n := by
-  apply le_trans _ (step_sub H n)
+theorem residual_step (H : IsPreBrownianReal B μ) (F : Information Ω) {δ : ℝ} (hδ : 0 < δ) (n : ℕ) (r : ℝ) :
+    ‖(F.past μ).residual r (step H δ n)‖ ≤ δ^2*(4*width n) := by
+  apply le_trans _ (step_sub H hδ n)
   apply best
   exact mem_lpMeas_iff_aestronglyMeasurable.mpr
-    (aestronglyMeasurable_const.congr (Lp.coeFn_const 2 μ (level n)).symm)
+    (aestronglyMeasurable_const.congr (Lp.coeFn_const 2 μ (level n/δ)).symm)
 end RegularCapacity.Positive
 end

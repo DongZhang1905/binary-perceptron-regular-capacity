@@ -25,6 +25,7 @@ import RegularCapacity.Spectral.JointRisk
 import RegularCapacity.Spectral.Sequences
 import RegularCapacity.Split.Perturbation
 import RegularCapacity.Stationary.Assemble
+import RegularCapacity.Tightness.Secondary
 import RegularCapacity.Variance.Retiming
 import RegularCapacity.Variance.Speed
 

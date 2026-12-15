@@ -26,16 +26,16 @@ theorem seed_pos : 0 < seed := by norm_num [seed]
 
 theorem seed_budget (H : IsPreBrownianReal B μ) (hf : Reveals μ F B) (n : ℕ) :
     Within (F.past μ) seed (capacityAt examplePath.h 0) (capacityAt examplePath.h)
-      (partialSum H n) := by
+      (partialSum H 1 n) := by
   constructor
   · apply le_trans _ (budget ⟨le_rfl,zero_le_one⟩)
     apply (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg _)
-      (total_norm H n) 2) seed_pos.le).trans
+      (total_norm H zero_lt_one n) 2) seed_pos.le).trans
     norm_num [seed]
   · intro r hr
     apply le_trans _ (budget hr)
     apply (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg _)
-      (tail_norm H hf n r hr.2) 2) seed_pos.le).trans
+      (tail_norm H hf zero_lt_one n r hr.2) 2) seed_pos.le).trans
     exact le_of_eq (by unfold seed; ring)
 
 theorem feasible (H : IsPreBrownianReal B μ) (hf : Reveals μ F B)
@@ -44,7 +44,7 @@ theorem feasible (H : IsPreBrownianReal B μ) (hf : Reveals μ F B)
   apply feasible_of_approx seed_pos
   intro ε hε
   obtain ⟨n,hn⟩ := (to_zero.eventually_le_const (sq_pos_of_pos hε)).exists
-  exact ⟨partialSum H n,seed_budget H hf n,(last_error H hZ n).trans
+  exact ⟨partialSum H 1 n,seed_budget H hf n,(last_error H hZ 1 n).trans
     ((Real.sqrt_le_iff).mpr ⟨hε.le,hn⟩)⟩
 
 theorem natural_feasible (H : IsPreBrownianReal B μ) :

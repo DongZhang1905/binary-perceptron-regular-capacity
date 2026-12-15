@@ -18,12 +18,12 @@ variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasu
 variable {B : NNReal → Ω → ℝ} {F : Information Ω}
 variable (H : IsPreBrownianReal B μ)
 
-def partialSum : ℕ → Lp ℝ 2 μ
+def partialSum (δ : ℝ) : ℕ → Lp ℝ 2 μ
   | 0 => 0
-  | n+1 => partialSum n + step H n
+  | n+1 => partialSum δ n + step H δ n
 
-theorem covers (n : ℕ) :
-    ∀ᵐ ω ∂μ, 0 ≤ B (clock n) ω + partialSum H n ω := by
+theorem covers (δ : ℝ) (n : ℕ) :
+    ∀ᵐ ω ∂μ, 0 ≤ B (clock n) ω + partialSum H δ n ω := by
   induction n with
   | zero =>
     rw [clock_zero,partialSum]
@@ -31,36 +31,42 @@ theorem covers (n : ℕ) :
     simp [h₁]
   | succ n ih =>
     rw [partialSum]
-    filter_upwards [ih,step_ae H n,Lp.coeFn_add (partialSum H n) (step H n)] with ω hi he hs
+    filter_upwards [ih,step_ae H δ n,Lp.coeFn_add (partialSum H δ n) (step H δ n)] with ω hi he hs
     rw [hs,Pi.add_apply,he,pay,increment,Pi.sub_apply]
-    linarith [le_max_right (level n) (-(B (clock (n+1)) ω-B (clock n) ω))]
+    linarith [le_max_right (level n/δ) (-(B (clock (n+1)) ω-B (clock n) ω))]
 
-theorem total_norm (n : ℕ) : ‖partialSum H n‖ ≤ 7 := by
-  have hs (k) : ‖partialSum H k‖ + 2*level k + 5*width k ≤ 7 := by
+theorem total_norm {δ : ℝ} (hδ : 0 < δ) (n : ℕ) :
+    ‖partialSum H δ n‖ ≤ 2/δ+5*δ^2 := by
+  have hs (k) : ‖partialSum H δ k‖ + 2*level k/δ + 5*δ^2*width k ≤ 2/δ+5*δ^2 := by
     induction k with
     | zero => norm_num [partialSum,level,width]
     | succ k ih =>
       rw [partialSum,level_step,width_step]
-      linarith [norm_add_le (partialSum H k) (step H k),step_bound H k,width_pos k]
-  linarith [hs n,width_pos n,level_pos n]
+      have hb := step_bound H hδ k
+      simp only [div_eq_mul_inv] at ih hb ⊢
+      linarith only [ih,hb,norm_add_le (partialSum H δ k) (step H δ k),
+        mul_nonneg (sq_nonneg δ) (width_pos k).le]
+  linarith only [hs n,mul_nonneg (sq_nonneg δ) (width_pos n).le,
+    div_nonneg (mul_nonneg (by norm_num : (0:ℝ) ≤ 2) (level_pos n).le) hδ.le]
 
-theorem tail_norm (hf : Reveals μ F B) (n : ℕ) (r : ℝ) (hr : r ≤ 1) :
-    ‖(F.past μ).residual r (partialSum H n)‖ ≤ 80*(1-r) := by
+theorem tail_norm (hf : Reveals μ F B) {δ : ℝ} (hδ : 0 < δ) (n : ℕ) (r : ℝ)
+    (hr : r ≤ 1) : ‖(F.past μ).residual r (partialSum H δ n)‖ ≤ 80*δ^2*(1-r) := by
   let G := F.past μ
-  have hs (k) : ‖G.residual r (partialSum H k)‖ + 5*leftOver k r ≤ 80*(1-r) := by
+  have hs (k) : ‖G.residual r (partialSum H δ k)‖ + 5*δ^2*leftOver k r ≤ 80*δ^2*(1-r) := by
     induction k with
     | zero =>
       simp only [partialSum,Past.residual,Past.predict,map_zero,sub_self,norm_zero,zero_add]
-      linarith [show leftOver 0 r ≤ 16*(1-r) from min_le_right _ _]
+      have he : leftOver 0 r ≤ 16*(1-r) := min_le_right _ _
+      linarith only [mul_le_mul_of_nonneg_left he (sq_nonneg δ)]
     | succ k ih =>
       rw [partialSum,residual_add]
       rcases le_or_gt (instant (k+1)) r with h|h
-      · rw [known H hf k h,add_zero]
-        linarith [leftOver_step k r]
-      · have ht : ‖G.residual r (step H k)‖ ≤ 4*width k := residual_step H F k r
-        linarith [norm_add_le (G.residual r (partialSum H k)) (G.residual r (step H k)),
-          leftOver_drop k h]
+      · rw [known H hf δ k h,add_zero]
+        linarith only [ih,mul_le_mul_of_nonneg_left (leftOver_step k r) (sq_nonneg δ)]
+      · have ht : ‖G.residual r (step H δ k)‖ ≤ δ^2*(4*width k) := residual_step H F hδ k r
+        linarith only [ih,ht,norm_add_le (G.residual r (partialSum H δ k))
+          (G.residual r (step H δ k)),mul_le_mul_of_nonneg_left (leftOver_drop k h) (sq_nonneg δ)]
   change ‖G.residual r _‖ ≤ _
-  linarith [hs n,leftOver_nonneg n hr]
+  linarith only [hs n,mul_nonneg (sq_nonneg δ) (leftOver_nonneg n hr)]
 end RegularCapacity.Positive
 end
