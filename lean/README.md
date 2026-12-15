@@ -136,6 +136,13 @@ These results are under `RegularCapacity.Projection`.
 
 - [Tightness](RegularCapacity/Columns/Tightness.lean) and [LawLimit](RegularCapacity/Columns/LawLimit.lean) extract weak limits on the compact box. [Kernel](RegularCapacity/Columns/Kernel.lean) recovers measurability as a kernel from weak tests. [JointLaw](RegularCapacity/Columns/JointLaw.lean) and [RateLimit](RegularCapacity/Columns/RateLimit.lean) extract and disintegrate the time-rate law using Prokhorov compactness and standard Borel disintegration from mathlib.
 - [Polynomial](RegularCapacity/Columns/Polynomial.lean) and [StateLimit](RegularCapacity/Columns/StateLimit.lean) use the equation to identify the state limit at each time on that same subsequence. [Compactness](RegularCapacity/Columns/Compactness.lean) proves `Columns.sequential`, `Remaining.closed_positive` and `Remaining.maximizer`. The latter still requires nonemptiness of the positive feasible loads and a symmetric normalized endpoint.
+### An explicit positive-load example, column part
+
+This is an alternative construction for nonemptiness of the variational set.
+The numerical lower bound uses a different path.
+
+- [Mixtures](RegularCapacity/Positive/Mixtures.lean), [Densities](RegularCapacity/Positive/Densities.lean) and [Weights](RegularCapacity/Positive/Weights.lean) construct elementary probability measures and integrate the two rate densities by parts.
+- [Path](RegularCapacity/Positive/Path.lean) and [Equation](RegularCapacity/Positive/Equation.lean) verify a quadratic interpolation between the origin and the balanced signs. [Affinity](RegularCapacity/Positive/Affinity.lean) and [Budget](RegularCapacity/Positive/Budget.lean) prove $h(t)^2\ge (3/5)t(1-t)$ and $\int_r^1 h(t)^2\,dt \ge (1-r)^2/10$.
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
