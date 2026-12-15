@@ -9,6 +9,7 @@ import RegularCapacity.Endpoint.RowLaw
 import RegularCapacity.Initialization.Column
 import RegularCapacity.Initialization.Projection
 import RegularCapacity.Obstruction.Separation
+import RegularCapacity.Obstruction.Upper
 import RegularCapacity.Positive.Attainment
 import RegularCapacity.Positive.Budget
 import RegularCapacity.Projection.Canonical
