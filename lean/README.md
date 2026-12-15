@@ -108,6 +108,10 @@ These results are under `RegularCapacity.Projection`.
 - [Coupling](RegularCapacity/Projection/Coupling.lean) verifies the scalar noise rotation and identifies the exact shortfall in $L^2$. [Deficit](RegularCapacity/Projection/Deficit.lean) tests against the negative-set indicator. [Conditional](RegularCapacity/Projection/Conditional.lean) identifies the projection with conditional expectation.
 - [Canonical](RegularCapacity/Projection/Canonical.lean) proves `project_row` for a measure-preserving observation map, given the stated integrability and zero-clock conditions and `Representation`. The latter supplies the martingale isometry and the two test covariance identities. Constructing the coupled Brownian observation and proving the stochastic representation for it remain separate tasks.
 
+### Simultaneous terminal feasibility
+
+- [Nested](RegularCapacity/Projection/Nested.lean) constructs a common point of decreasing closed convex sets in a real Hilbert space when points of uniformly bounded norm are available. [Constraints](RegularCapacity/Projection/Constraints.lean) applies this to every prediction time together with a bound on expected negative part. [Terminal](RegularCapacity/Projection/Terminal.lean) proves `feasible_of_approx` by shrinking the latter bound to zero. This avoids choosing a countable set of times or extracting a weakly convergent subsequence.
+- [Budget](RegularCapacity/Projection/Budget.lean) and [Lifts](RegularCapacity/Projection/Lifts.lean) derive simultaneous feasibility from a family of row realizations with common budgets and the specified wrapped laws and moments. Each realization retains the stochastic representation hypotheses. [Scalar](RegularCapacity/Projection/Scalar.lean) verifies the cost estimate and zero-speed cases for scaled drift and volatility controls.
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
