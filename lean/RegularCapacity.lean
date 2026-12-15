@@ -6,6 +6,7 @@ import RegularCapacity.Endpoint.Rates
 import RegularCapacity.Endpoint.RowLaw
 import RegularCapacity.Initialization.Column
 import RegularCapacity.Initialization.Projection
+import RegularCapacity.Projection.Canonical
 import RegularCapacity.Spectral.Fixed
 import RegularCapacity.Spectral.FixedRisk
 import RegularCapacity.Spectral.JointRisk

@@ -99,6 +99,15 @@ The next results are under `RegularCapacity.Endpoint`.
 - [Flux](RegularCapacity/Endpoint/Flux.lean), [SmoothedCost](RegularCapacity/Endpoint/SmoothedCost.lean) and [RowLaw](RegularCapacity/Endpoint/RowLaw.lean) convolve the state, drift and variance measures before dividing. For a represented row law, the integrated cost cannot increase, the new mass is one and the drift still vanishes when the clock speed is zero. These statements concern the cost and the smoothed coefficients. Existence of a diffusion with the specified marginals is a separate question.
 - [Wrapping](RegularCapacity/Endpoint/Wrapping.lean) and [LiftLimit](RegularCapacity/Endpoint/LiftLimit.lean) use a centered representative defined by the floor function. Under the specified laws and second moment bounds, the sum of the initial absolute moment and the terminal mean deficit tends to zero as the circle expands and the added noise tends to zero in $L^2$.
 
+### Projection with two clocks
+
+These results are under `RegularCapacity.Projection`.
+
+- [Triangle](RegularCapacity/Projection/Triangle.lean) proves the energy identity by integrating over the two triangles of the time square. [Plateau](RegularCapacity/Projection/Plateau.lean) applies the argument to the restricted response energy. Its cumulative mass being zero on a measurable region forces that energy to vanish there almost everywhere. This includes flat portions at the prediction time.
+- [Energy](RegularCapacity/Projection/Energy.lean) and [Pairing](RegularCapacity/Projection/Pairing.lean) give the adjoint norm bound and the localized pairing inequality. [Past](RegularCapacity/Projection/Past.lean) and [Clocks](RegularCapacity/Projection/Clocks.lean) construct the correction using the adjoint of an observation isometry. Testing against the correction and its orthogonal residuals gives both quadratic inequalities.
+- [Coupling](RegularCapacity/Projection/Coupling.lean) verifies the scalar noise rotation and identifies the exact shortfall in $L^2$. [Deficit](RegularCapacity/Projection/Deficit.lean) tests against the negative-set indicator. [Conditional](RegularCapacity/Projection/Conditional.lean) identifies the projection with conditional expectation.
+- [Canonical](RegularCapacity/Projection/Canonical.lean) proves `project_row` for a measure-preserving observation map, given the stated integrability and zero-clock conditions and `Representation`. The latter supplies the martingale isometry and the two test covariance identities. Constructing the coupled Brownian observation and proving the stochastic representation for it remain separate tasks.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
