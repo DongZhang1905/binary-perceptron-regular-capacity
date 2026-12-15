@@ -3,6 +3,7 @@ import RegularCapacity.Initialization.Column
 import RegularCapacity.Initialization.Projection
 import RegularCapacity.Spectral.Fixed
 import RegularCapacity.Spectral.FixedRisk
+import RegularCapacity.Spectral.JointRisk
 import RegularCapacity.Split.Perturbation
 import RegularCapacity.Stationary.Assemble
 import RegularCapacity.Variance.Retiming
