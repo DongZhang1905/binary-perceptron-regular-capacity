@@ -87,6 +87,12 @@ The next results are under `RegularCapacity.Endpoint`.
 - [ColumnDual](RegularCapacity/Endpoint/ColumnDual.lean) uses the positive test $(\sqrt{k}+\eta)/(\sqrt{m}+\eta)$. Each factor in the product is at most the affinity plus $\eta$ times the reference mass. [Affinity](RegularCapacity/Endpoint/Affinity.lean) proves the reverse inequality by integral Cauchy–Schwarz and gives the exact infimum.
 - [Rates](RegularCapacity/Endpoint/Rates.lean) proves `Endpoint.Rates.tests_iff`. For finite real-line measures with the stated densities, clock speeds and drift, the continuous test inequalities are equivalent to the pointwise cost bound. The drift vanishes at zero physical clock speed. No mutual absolute continuity of the two variance measures or of the two column measures is assumed.
 
+### Time localization and a common exceptional set
+
+- [Localization](RegularCapacity/Endpoint/Localization.lean) proves that testing an integrable signed function against continuous compactly supported time weights between zero and one detects its positive part. [TestSpace](RegularCapacity/Endpoint/TestSpace.lean) groups triples of tests by an integer bound, including a lower bound on the column test. [TestContinuity](RegularCapacity/Endpoint/TestContinuity.lean) proves continuity of the three functionals in the compact-open topology at fixed bounds.
+- [CommonTests](RegularCapacity/Endpoint/CommonTests.lean) reduces the full family to countably many dense tests. This yields a single null set outside which the optimized budget holds.
+- [Identification](RegularCapacity/Endpoint/Identification.lean) and [RateEvents](RegularCapacity/Endpoint/RateEvents.lean) connect this result to the preceding partition estimates. On the events of `brownian_rate_events`, any family of rates identified by the limits of the three empirical functionals on every truncation satisfies the budget almost everywhere at positive physical time. The existence of empirical limits and the identification of all three functionals are assumptions of this implication.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
