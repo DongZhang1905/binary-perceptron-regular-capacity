@@ -24,6 +24,7 @@ import RegularCapacity.Projection.Scalar
 import RegularCapacity.Remaining.Bound
 import RegularCapacity.Remaining.Endpoint
 import RegularCapacity.Remaining.Maximizer
+import RegularCapacity.Retiming.Length
 import RegularCapacity.Retiming.Stationary
 import RegularCapacity.Smoothing.Profile
 import RegularCapacity.Spectral.Fixed
