@@ -81,6 +81,12 @@ The next results are under `RegularCapacity.Endpoint`.
 - [Partition](RegularCapacity/Endpoint/Partition.lean) and [BlockLimit](RegularCapacity/Endpoint/BlockLimit.lean) sum the errors. Their filter takes the dimension limit at each fixed partition before refinement. [Restriction](RegularCapacity/Endpoint/Restriction.lean) deduces all block Gram bounds from one terminal bound.
 - In [PartitionEvents](RegularCapacity/Endpoint/PartitionEvents.lean), `brownian_partition_events` proves that every limit of the indicated weighted block tests is nonpositive on a common sequence of high-probability events. This uses the same distributional assumptions as the spectral theorem. It requires the stated clock, oscillation, integrability, mass and terminal covariance controls. Identifying the test limits with the empirical evolution and obtaining those controls from a matrix martingale are further steps.
 
+### Duality for the instantaneous budget
+
+- [Approximation](RegularCapacity/Endpoint/Approximation.lean) keeps the range constraints when approximating bounded measurable tests by continuous ones. [RowDual](RegularCapacity/Endpoint/RowDual.lean) handles the singular part of the row variance by testing a fixed fraction of the loss at a time. [DriftDual](RegularCapacity/Endpoint/DriftDual.lean) computes the duality gap as a squared distance and approximates the optimizer in the row law.
+- [ColumnDual](RegularCapacity/Endpoint/ColumnDual.lean) uses the positive test $(\sqrt{k}+\eta)/(\sqrt{m}+\eta)$. Each factor in the product is at most the affinity plus $\eta$ times the reference mass. [Affinity](RegularCapacity/Endpoint/Affinity.lean) proves the reverse inequality by integral Cauchy–Schwarz and gives the exact infimum.
+- [Rates](RegularCapacity/Endpoint/Rates.lean) proves `Endpoint.Rates.tests_iff`. For finite real-line measures with the stated densities, clock speeds and drift, the continuous test inequalities are equivalent to the pointwise cost bound. The drift vanishes at zero physical clock speed. No mutual absolute continuity of the two variance measures or of the two column measures is assumed.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
