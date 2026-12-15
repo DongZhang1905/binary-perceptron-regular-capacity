@@ -1,4 +1,5 @@
 import RegularCapacity.Bounds.Scalar
+import RegularCapacity.Bridge.Removal
 import RegularCapacity.Columns.Compactness
 import RegularCapacity.Columns.Join
 import RegularCapacity.Endpoint.LiftLimit
