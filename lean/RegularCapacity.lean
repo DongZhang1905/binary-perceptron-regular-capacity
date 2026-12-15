@@ -1,4 +1,5 @@
 import RegularCapacity.Bounds.Scalar
+import RegularCapacity.Endpoint.PartitionEvents
 import RegularCapacity.Initialization.Column
 import RegularCapacity.Initialization.Projection
 import RegularCapacity.Spectral.Fixed
