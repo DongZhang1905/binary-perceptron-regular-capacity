@@ -24,6 +24,7 @@ import RegularCapacity.Projection.Scalar
 import RegularCapacity.Remaining.Bound
 import RegularCapacity.Remaining.Endpoint
 import RegularCapacity.Remaining.Maximizer
+import RegularCapacity.Smoothing.Profile
 import RegularCapacity.Spectral.Fixed
 import RegularCapacity.Spectral.FixedRisk
 import RegularCapacity.Spectral.JointRisk
