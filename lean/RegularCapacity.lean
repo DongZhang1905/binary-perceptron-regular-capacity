@@ -5,6 +5,7 @@ import RegularCapacity.Bridge.Removal
 import RegularCapacity.Canonical.Invariance
 import RegularCapacity.Columns.Compactness
 import RegularCapacity.Columns.Join
+import RegularCapacity.Connector.Duality
 import RegularCapacity.Endpoint.LiftLimit
 import RegularCapacity.Endpoint.PartitionEvents
 import RegularCapacity.Endpoint.RateEvents
