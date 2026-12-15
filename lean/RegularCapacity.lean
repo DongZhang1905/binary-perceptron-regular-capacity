@@ -11,6 +11,8 @@ import RegularCapacity.Projection.Canonical
 import RegularCapacity.Projection.Lifts
 import RegularCapacity.Projection.Process
 import RegularCapacity.Projection.Scalar
+import RegularCapacity.Remaining.Bound
+import RegularCapacity.Remaining.Endpoint
 import RegularCapacity.Spectral.Fixed
 import RegularCapacity.Spectral.FixedRisk
 import RegularCapacity.Spectral.JointRisk
