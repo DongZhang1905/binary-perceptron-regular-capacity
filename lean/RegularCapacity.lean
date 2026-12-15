@@ -1,5 +1,6 @@
 import RegularCapacity.Bounds.Scalar
 import RegularCapacity.Bridge.Local
+import RegularCapacity.Bridge.Payoff
 import RegularCapacity.Bridge.Removal
 import RegularCapacity.Columns.Compactness
 import RegularCapacity.Columns.Join
