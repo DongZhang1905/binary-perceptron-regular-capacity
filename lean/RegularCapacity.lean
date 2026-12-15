@@ -12,6 +12,8 @@ import RegularCapacity.Endpoint.Rates
 import RegularCapacity.Endpoint.RowLaw
 import RegularCapacity.Entropy.Tail
 import RegularCapacity.Flow.Lower
+import RegularCapacity.Gaussian.Exclusion
+import RegularCapacity.Gaussian.Spectral
 import RegularCapacity.Gaussian.Transfer
 import RegularCapacity.GaussianDual.Price
 import RegularCapacity.Heat.Convex
