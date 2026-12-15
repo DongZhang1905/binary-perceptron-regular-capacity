@@ -6,6 +6,7 @@ import RegularCapacity.Endpoint.PartitionEvents
 import RegularCapacity.Endpoint.RateEvents
 import RegularCapacity.Endpoint.Rates
 import RegularCapacity.Endpoint.RowLaw
+import RegularCapacity.Entropy.Tail
 import RegularCapacity.Initialization.Column
 import RegularCapacity.Initialization.Projection
 import RegularCapacity.Obstruction.Separation
