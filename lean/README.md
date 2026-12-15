@@ -93,6 +93,12 @@ The next results are under `RegularCapacity.Endpoint`.
 - [CommonTests](RegularCapacity/Endpoint/CommonTests.lean) reduces the full family to countably many dense tests. This yields a single null set outside which the optimized budget holds.
 - [Identification](RegularCapacity/Endpoint/Identification.lean) and [RateEvents](RegularCapacity/Endpoint/RateEvents.lean) connect this result to the preceding partition estimates. On the events of `brownian_rate_events`, any family of rates identified by the limits of the three empirical functionals on every truncation satisfies the budget almost everywhere at positive physical time. The existence of empirical limits and the identification of all three functionals are assumptions of this implication.
 
+### Smoothing the limiting row law
+
+- [WeightedCost](RegularCapacity/Endpoint/WeightedCost.lean) proves contraction of the positive-part variance cost under nonnegative weighting by applying the scalar dual to the two integrated masses. [Smoothing](RegularCapacity/Endpoint/Smoothing.lean) gives preservation of integrals for a bounded positive kernel with unit output integral.
+- [Flux](RegularCapacity/Endpoint/Flux.lean), [SmoothedCost](RegularCapacity/Endpoint/SmoothedCost.lean) and [RowLaw](RegularCapacity/Endpoint/RowLaw.lean) convolve the state, drift and variance measures before dividing. For a represented row law, the integrated cost cannot increase, the new mass is one and the drift still vanishes when the clock speed is zero. These statements concern the cost and the smoothed coefficients. Existence of a diffusion with the specified marginals is a separate question.
+- [Wrapping](RegularCapacity/Endpoint/Wrapping.lean) and [LiftLimit](RegularCapacity/Endpoint/LiftLimit.lean) use a centered representative defined by the floor function. Under the specified laws and second moment bounds, the sum of the initial absolute moment and the terminal mean deficit tends to zero as the circle expands and the added noise tends to zero in $L^2$.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.

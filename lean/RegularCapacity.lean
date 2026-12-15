@@ -1,7 +1,9 @@
 import RegularCapacity.Bounds.Scalar
+import RegularCapacity.Endpoint.LiftLimit
 import RegularCapacity.Endpoint.PartitionEvents
 import RegularCapacity.Endpoint.RateEvents
 import RegularCapacity.Endpoint.Rates
+import RegularCapacity.Endpoint.RowLaw
 import RegularCapacity.Initialization.Column
 import RegularCapacity.Initialization.Projection
 import RegularCapacity.Spectral.Fixed
