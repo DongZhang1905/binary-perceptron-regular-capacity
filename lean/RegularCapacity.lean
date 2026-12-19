@@ -26,6 +26,7 @@ import RegularCapacity.Heat.Convex
 import RegularCapacity.Initialization.Column
 import RegularCapacity.Initialization.Projection
 import RegularCapacity.Midpoint.Rates
+import RegularCapacity.Motion.Joint
 import RegularCapacity.Obstruction.Separation
 import RegularCapacity.Obstruction.Upper
 import RegularCapacity.Polarization.Extension
