@@ -41,6 +41,7 @@ import RegularCapacity.Spectral.FixedRisk
 import RegularCapacity.Spectral.JointRisk
 import RegularCapacity.Spectral.Sequences
 import RegularCapacity.Split.Before
+import RegularCapacity.Split.Necessary
 import RegularCapacity.Split.Perturbation
 import RegularCapacity.Static.Coupling
 import RegularCapacity.Stationary.Assemble

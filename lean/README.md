@@ -256,7 +256,13 @@ The proof works directly with terminal corrections. No switch theorem or stochas
 
 - [Floor](RegularCapacity/Split/Floor.lean) bounds the average column rate from below on every subinterval strictly before the switch. The bound is the positive left rate already computed for the row payoff.
 - [Replica](RegularCapacity/Start/Replica.lean) recovers an earlier optimizer by averaging the later terminal map over a second normal coordinate. [Regression](RegularCapacity/Start/Regression.lean) and [Gradient](RegularCapacity/Start/Gradient.lean) bound the squared derivative of this average by the increase in the second moment and the ratio of the two variance budgets.
-- [Monotone](RegularCapacity/Start/Monotone.lean) exchanges inverted pairs of independent Gaussian observations. [Odd](RegularCapacity/Start/Odd.lean) proves uniqueness among continuous nondecreasing representatives and oddness for symmetric laws. [Before](RegularCapacity/Split/Before.lean) gives smooth representatives with a uniform derivative energy bound for symmetric optima, at every positive time strictly before first contact.
+- [Monotone](RegularCapacity/Start/Monotone.lean) exchanges inverted pairs of independent Gaussian observations. [Odd](RegularCapacity/Start/Odd.lean) proves uniqueness among continuous nondecreasing representatives and oddness for symmetric laws. [Before](RegularCapacity/Split/Before.lean) gives continuously differentiable representatives with a uniform derivative energy bound for symmetric optima, at every positive time strictly before first contact.
+
+### The two scalar tests at first contact
+
+- [Weak](RegularCapacity/Sobolev/Weak.lean) uses sequential weak-star compactness and the Hilbert space duality map to extract one subsequence of the pre-switch derivatives in Gaussian L². [Window](RegularCapacity/Sobolev/Window.lean) tests against reciprocal Gaussian density on a bounded interval. [Primitive](RegularCapacity/Sobolev/Primitive.lean) and [Closure](RegularCapacity/Sobolev/Closure.lean) recover a locally absolutely continuous function, preserving the law and the covariance on the same subsequence.
+- [Endpoint](RegularCapacity/Split/Endpoint.lean) gives the odd nondecreasing map at first contact, its weak derivative identity and its energy bound. [Tests](RegularCapacity/Split/Tests.lean) obtains equality in the first scalar test and the derivative inequality in the second. The load here is the maximum of the Brownian remaining-variance problem.
+- [Necessary](RegularCapacity/Split/Necessary.lean) proves that one optimizing pair supplies the switch, the row payoff and both tests together. The theorem `Split.scalar_tests` has no remaining input hypotheses. Proving the stochastic continuation and identifying this variational maximum with the algorithmic threshold are separate steps.
 
 ### Finite grids, perturbations and numerical implications
 
