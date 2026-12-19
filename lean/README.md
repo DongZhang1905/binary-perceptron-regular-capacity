@@ -288,6 +288,13 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Past](RegularCapacity/Innovation/Past.lean) and [Step](RegularCapacity/Continuation/Step.lean) transfer the response inequalities. [Band](RegularCapacity/Innovation/Band.lean) and [Cost](RegularCapacity/Continuation/Cost.lean) bound energy on every subinterval. [Density](RegularCapacity/Predictable/Density.lean), [Differentiate](RegularCapacity/Predictable/Differentiate.lean) and [Budget](RegularCapacity/Continuation/Budget.lean) recover the almost-everywhere budget for the progressive representative.
 - This proves existence at the Brownian maximum. Ruling out larger loads for an arbitrary feasible split and passing to actual algorithms require additional arguments.
 
+### Remaining variance at every positive load
+
+- [Formula](RegularCapacity/Carry/Formula.lean) and [Budgets](RegularCapacity/Carry/Budgets.lean) identify both parts of the correction cost, including the initial mean, and every tail budget for a square-integrable predictable control.
+- [Maximum](RegularCapacity/Carry/Maximum.lean) proves `Carry.budget_iff`, `Carry.feasible_iff` and `Carry.maximum`. The stochastic budget problem has the same positive feasible loads as the terminal correction problem, with an attained maximum on any of the indicated Brownian spaces.
+- [Optimum](RegularCapacity/Carry/Optimum.lean), [Monotone](RegularCapacity/Carry/Monotone.lean) and [Structure](RegularCapacity/Carry/Structure.lean) give `Carry.structure_at_maximum` for **every** optimizer. Its shifted volatility lies in the unit interval almost everywhere, its total constraint is tight, and it has a unique interior switch. The pre-switch rates have monotone versions. The row rate is strictly below the column rate almost everywhere before the switch and agrees almost everywhere afterwards.
+- The maximum here is variational. Its identification with algorithmic capacity also needs the probabilistic obstruction and a construction of algorithms.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.

@@ -3,6 +3,7 @@ import RegularCapacity.Bridge.Local
 import RegularCapacity.Bridge.Payoff
 import RegularCapacity.Bridge.Removal
 import RegularCapacity.Canonical.Invariance
+import RegularCapacity.Carry.Structure
 import RegularCapacity.Columns.Compactness
 import RegularCapacity.Columns.Join
 import RegularCapacity.Connector.Duality
