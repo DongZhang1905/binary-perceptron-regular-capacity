@@ -47,6 +47,7 @@ import RegularCapacity.Split.Necessary
 import RegularCapacity.Split.Perturbation
 import RegularCapacity.Static.Coupling
 import RegularCapacity.Stationary.Assemble
+import RegularCapacity.Stochastic.Rate
 import RegularCapacity.Tightness.Secondary
 import RegularCapacity.Variance.Retiming
 import RegularCapacity.Variance.Speed

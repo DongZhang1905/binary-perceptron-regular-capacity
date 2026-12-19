@@ -3,9 +3,14 @@ version = "0.1.0"
 defaultTargets = ["RegularCapacity"]
 
 [[require]]
+name = "MathFin"
+git = "https://github.com/formal-applied-math/formal-mathfin.git"
+rev = "fedd2869fb592a52935018fecbb767c43d965cc0"
+
+[[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"
-rev = "v4.36.0"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 
 [[lean_lib]]
 name = "RegularCapacity"
