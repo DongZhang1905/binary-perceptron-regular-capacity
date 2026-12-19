@@ -252,6 +252,12 @@ The proof works directly with terminal corrections. No switch theorem or stochas
 - [Compose](RegularCapacity/Midpoint/Compose.lean) and [Score](RegularCapacity/Midpoint/Score.lean) concatenate optimal transitions using independent inputs. For equal expenditure on both subintervals, the output depends on the two innovations only through their sum. [Projection](RegularCapacity/Midpoint/Projection.lean) uses this symmetry to compare the increments of the second moment.
 - [Interval](RegularCapacity/Midpoint/Interval.lean) proves local convexity of the remaining column budget. [Switch](RegularCapacity/Midpoint/Switch.lean) gives a unique interior switch for every optimal pair on the natural filtration. [Absolute](RegularCapacity/Midpoint/Absolute.lean) proves the actual remaining row cost is 1-Lipschitz and identifies its integral density. [Rates](RegularCapacity/Midpoint/Rates.lean) proves existence and the strict and equal rate comparisons on the two sides, almost everywhere. The optimizer itself need not be unique.
 
+### Gaussian maps before first contact
+
+- [Floor](RegularCapacity/Split/Floor.lean) bounds the average column rate from below on every subinterval strictly before the switch. The bound is the positive left rate already computed for the row payoff.
+- [Replica](RegularCapacity/Start/Replica.lean) recovers an earlier optimizer by averaging the later terminal map over a second normal coordinate. [Regression](RegularCapacity/Start/Regression.lean) and [Gradient](RegularCapacity/Start/Gradient.lean) bound the squared derivative of this average by the increase in the second moment and the ratio of the two variance budgets.
+- [Monotone](RegularCapacity/Start/Monotone.lean) exchanges inverted pairs of independent Gaussian observations. [Odd](RegularCapacity/Start/Odd.lean) proves uniqueness among continuous nondecreasing representatives and oddness for symmetric laws. [Before](RegularCapacity/Split/Before.lean) gives smooth representatives with a uniform derivative energy bound for symmetric optima, at every positive time strictly before first contact.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
