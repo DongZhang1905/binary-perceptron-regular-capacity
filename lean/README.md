@@ -295,6 +295,13 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Optimum](RegularCapacity/Carry/Optimum.lean), [Monotone](RegularCapacity/Carry/Monotone.lean) and [Structure](RegularCapacity/Carry/Structure.lean) give `Carry.structure_at_maximum` for **every** optimizer. Its shifted volatility lies in the unit interval almost everywhere, its total constraint is tight, and it has a unique interior switch. The pre-switch rates have monotone versions. The row rate is strictly below the column rate almost everywhere before the switch and agrees almost everywhere afterwards.
 - The maximum here is variational. Its identification with algorithmic capacity also needs the probabilistic obstruction and a construction of algorithms.
 
+### One-sided Gaussian min-max comparison
+
+- [Comparison](RegularCapacity/Gordon/Comparison.lean) proves `Gordon.compare` for arbitrary compact minimizing domains. It permits a deterministic shift, an arbitrary realization with the prescribed law and a common scalar sign correction. It uses strict primary and weak auxiliary inequalities.
+- [Reflection](RegularCapacity/Gordon/Reflection.lean) pairs Gaussian samples under an orthogonal reflection. In the interpolation of [Angle](RegularCapacity/Gordon/Angle.lean), reflecting along a velocity preserves the entire corresponding row. The covariance ordering controls the change in all other rows.
+- [Cutoff](RegularCapacity/Gordon/Cutoff.lean), [Score](RegularCapacity/Gordon/Score.lean) and [Partial](RegularCapacity/Gordon/Partial.lean) give a smooth approximation to the complementary event and its first derivatives. [Derivative](RegularCapacity/Gordon/Derivative.lean) justifies differentiation under the integral with a uniform majorant. [Finite](RegularCapacity/Gordon/Finite.lean) proves the finite-array inequality by dominated convergence, including samples on a threshold.
+- [Compact](RegularCapacity/Gordon/Compact.lean) uses two finite subcovers. No uniqueness of a minimizing vector or zero-boundary-probability hypothesis is used.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
