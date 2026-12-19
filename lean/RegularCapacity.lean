@@ -21,6 +21,7 @@ import RegularCapacity.Gaussian.Spectral
 import RegularCapacity.Gaussian.Transfer
 import RegularCapacity.GaussianDual.Price
 import RegularCapacity.Gordon.Comparison
+import RegularCapacity.Gordon.Interval
 import RegularCapacity.Heat.Convex
 import RegularCapacity.Initialization.Column
 import RegularCapacity.Initialization.Projection

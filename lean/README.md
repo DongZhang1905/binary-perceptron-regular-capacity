@@ -302,6 +302,12 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Cutoff](RegularCapacity/Gordon/Cutoff.lean), [Score](RegularCapacity/Gordon/Score.lean) and [Partial](RegularCapacity/Gordon/Partial.lean) give a smooth approximation to the complementary event and its first derivatives. [Derivative](RegularCapacity/Gordon/Derivative.lean) justifies differentiation under the integral with a uniform majorant. [Finite](RegularCapacity/Gordon/Finite.lean) proves the finite-array inequality by dominated convergence, including samples on a threshold.
 - [Compact](RegularCapacity/Gordon/Compact.lean) uses two finite subcovers. No uniqueness of a minimizing vector or zero-boundary-probability hypothesis is used.
 
+### Gaussian matrix specialization and the joint spectral inequality
+
+- [Blocks](RegularCapacity/Gordon/Blocks.lean), [Covariance](RegularCapacity/Gordon/Covariance.lean) and [Laws](RegularCapacity/Gordon/Laws.lean) realize the matrix entries, the scalar and the comparison vectors in a single standard Gaussian space. The covariance difference factors into two nonnegative Cauchy–Schwarz deficits. The scalar reflection fixes every matrix entry.
+- [Objective](RegularCapacity/Gordon/Objective.lean) and [Matrix](RegularCapacity/Gordon/Matrix.lean) identify both normalized objectives. `Gordon.matrix_comparison` proves exactly the spectral comparison from the independent entry laws. It does not require a bound on the deterministic weight arrays.
+- [Inputs](RegularCapacity/Gordon/Inputs.lean) derives the simultaneous trace estimate and a finite-dimensional joint tail bound from `Gaussian.Entries`. [Interval](RegularCapacity/Gordon/Interval.lean) proves `Gordon.interval` for a growing sequence of Gaussian matrices with bounded aspect ratio. One sequence of measurable events works for all subsequent choices of time measures, vectors and square-integrable matrix integrands subject to the stated size bounds. `Gordon.path` extends this to varying observation times under the Brownian input and normalized marginal laws.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
