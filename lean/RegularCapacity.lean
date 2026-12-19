@@ -6,6 +6,7 @@ import RegularCapacity.Canonical.Invariance
 import RegularCapacity.Columns.Compactness
 import RegularCapacity.Columns.Join
 import RegularCapacity.Connector.Duality
+import RegularCapacity.Continuation.Column
 import RegularCapacity.Endpoint.LiftLimit
 import RegularCapacity.Endpoint.PartitionEvents
 import RegularCapacity.Endpoint.RateEvents
@@ -33,6 +34,7 @@ import RegularCapacity.Projection.Scalar
 import RegularCapacity.Remaining.Bound
 import RegularCapacity.Remaining.Endpoint
 import RegularCapacity.Remaining.Maximizer
+import RegularCapacity.Response.Covariance
 import RegularCapacity.Retiming.Length
 import RegularCapacity.Retiming.Stationary
 import RegularCapacity.Smoothing.Profile

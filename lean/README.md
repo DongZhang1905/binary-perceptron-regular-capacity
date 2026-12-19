@@ -264,6 +264,13 @@ The proof works directly with terminal corrections. No switch theorem or stochas
 - [Endpoint](RegularCapacity/Split/Endpoint.lean) gives the odd nondecreasing map at first contact, its weak derivative identity and its energy bound. [Tests](RegularCapacity/Split/Tests.lean) obtains equality in the first scalar test and the derivative inequality in the second. The load here is the maximum of the Brownian remaining-variance problem.
 - [Necessary](RegularCapacity/Split/Necessary.lean) proves that one optimizing pair supplies the switch, the row payoff and both tests together. The theorem `Split.scalar_tests` has no remaining input hypotheses. Proving the stochastic continuation and identifying this variational maximum with the algorithmic threshold are separate steps.
 
+### Response to a Brownian increment
+
+- [Shape](RegularCapacity/Response/Shape.lean) takes the L² closure of bounded path functionals whose decrease under a nonnegative nondecreasing shift lies between zero and the terminal shift. [Splice](RegularCapacity/Response/Splice.lean) proves stability under every past projection by coupling the future increments. [Floor](RegularCapacity/Response/Floor.lean) handles the unbounded terminal constraint by truncation.
+- [Projection](RegularCapacity/Response/Projection.lean) projects the row correction onto this closed convex class. The total cost and every remaining cost can only decrease. Uniqueness places each optimal correction in the class.
+- [Ramp](RegularCapacity/Response/Ramp.lean) removes a single increment by Gaussian regression. [Reflection](RegularCapacity/Response/Reflection.lean) flips that increment while fixing the past. [Covariance](RegularCapacity/Response/Covariance.lean) proves `Response.optimal_event`. For every past event and every later increment through time one, the pairing of the event-restricted increment with the optimum lies between minus its second moment and zero.
+- [Column](RegularCapacity/Continuation/Column.lean) rescales the column budget beyond first contact. The event inequality alone does not yet give the full stochastic continuation.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
