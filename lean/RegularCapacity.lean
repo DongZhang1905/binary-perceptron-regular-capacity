@@ -44,6 +44,7 @@ import RegularCapacity.Response.Covariance
 import RegularCapacity.Restart.Transfer
 import RegularCapacity.Retiming.Length
 import RegularCapacity.Retiming.Stationary
+import RegularCapacity.SingleSplit.Maximum
 import RegularCapacity.Smoothing.Profile
 import RegularCapacity.Spectral.Fixed
 import RegularCapacity.Spectral.FixedRisk
