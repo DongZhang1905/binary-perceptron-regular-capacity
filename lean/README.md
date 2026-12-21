@@ -326,6 +326,12 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Inverse](RegularCapacity/Prefix/Inverse.lean) constructs the inverse variance clock as an order isomorphism of closed intervals. [Substitution](RegularCapacity/Prefix/Substitution.lean) uses the one-dimensional change-of-variables theorem for integrals and integrability. Only continuity is required at the endpoints.
 - [Budget](RegularCapacity/Prefix/Budget.lean) bounds the total and all remaining costs through the split. [Suffix](RegularCapacity/Splice/Suffix.lean) and [Columns](RegularCapacity/Splice/Columns.lean) join this path to any compatible continuation, with exactly the prescribed rescaling of every tail integral. The construction does not require optimality of the continuation.
 
+### Realizing a continuation on a different probability space
+
+- [Integral](RegularCapacity/Restart/Integral.lean), [Energy](RegularCapacity/Restart/Energy.lean) and [Budget](RegularCapacity/Restart/Budget.lean) subtract the unit Brownian volatility, use the filtered Itô process isometry, and derive a mean-square bound on every remaining interval. The almost-everywhere identity of representatives is passed from the predictable measure to product measure before taking sections.
+- [Paths](RegularCapacity/Restart/Paths.lean), [Code](RegularCapacity/Restart/Code.lean) and [Center](RegularCapacity/Restart/Center.lean) factor the terminal correction and each of its predictions through the initial margin and the stopped path. The resulting functions have the same square integrals and distances under the common product law.
+- [History](RegularCapacity/Restart/History.lean) and [Transfer](RegularCapacity/Restart/Transfer.lean) show that after rescaling the future increments of the original Brownian motion, the transferred rule has conditional mean zero given the entire history up to the switch. Each prediction is measurable at the corresponding physical time. No identification of the original probability spaces is needed.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
