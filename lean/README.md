@@ -314,6 +314,12 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Version](RegularCapacity/Motion/Version.lean) passes from independent scalar Brownian motions with measurable evaluations to the product model. Equality at a countable dense set is extended by continuity on a single measurable set of full measure.
 - [Joint](RegularCapacity/Motion/Joint.lean) proves `Motion.joint` under these Brownian hypotheses alone, with growing column count and bounded aspect ratio. The same events work for every subsequence, every subsequent choice of observation times bounded away from zero, and all integrands covered by `Spectral.JointSequence`. The vanishing error controls the positive part of the joint drift and variance inequality. The separate matrix martingale endpoint reduction still requires additional work.
 
+### Prediction before the split
+
+- [Line](RegularCapacity/Poincare/Line.lean), [Density](RegularCapacity/Poincare/Density.lean) and [Hardy](RegularCapacity/Poincare/Hardy.lean) prove the one-dimensional Gaussian inequality anchored at zero. The boundary term on every symmetric compact interval has a favorable sign. The argument uses local absolute continuity and the stated Gaussian square integrability.
+- [Slice](RegularCapacity/Poincare/Slice.lean), [Replica](RegularCapacity/Poincare/Replica.lean) and [Conditional](RegularCapacity/Poincare/Conditional.lean) control the mean-square prediction error under Gaussian perturbations, including at the endpoints.
+- [Data](RegularCapacity/Prefix/Data.lean) allows slack in the first initialization test. [Prediction](RegularCapacity/Prefix/Prediction.lean) proves `Prefix.remaining`. With column variance time `F(s) = Q(1-v²)`, the row cost up to the split from that time is at most `(1-s)c²`. The argument uses the derivative test and the two conditional inequalities. It does not presuppose a feasible full path or numerical optimality.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
