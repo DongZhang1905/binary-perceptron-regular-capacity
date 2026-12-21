@@ -22,7 +22,9 @@ import RegularCapacity.Gaussian.Transfer
 import RegularCapacity.GaussianDual.Price
 import RegularCapacity.GaussianPath.Criteria
 import RegularCapacity.GaussianPath.Diagonal
+import RegularCapacity.GaussianPath.EmpiricalIto
 import RegularCapacity.GaussianPath.Integration
+import RegularCapacity.GaussianPath.Joint
 import RegularCapacity.GaussianPath.Progressive
 import RegularCapacity.GaussianPath.RowCenter
 import RegularCapacity.GaussianPath.Tests
