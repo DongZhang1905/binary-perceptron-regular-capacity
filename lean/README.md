@@ -354,6 +354,12 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Reduction](RegularCapacity/GaussianPath/Reduction.lean) constructs the common spectral event and reduces exclusion to `GaussianPath.Extraction` only for sequences of vanishing clipped cost. [Diagonal](RegularCapacity/GaussianPath/Diagonal.lean) gives a criterion using countably many mesh and test estimates.
 - [Upper](RegularCapacity/GaussianPath/Upper.lean) proves conditional exponential exclusion and a conditional upper bound for witnessed loads. The remaining hypothesis includes subsequential empirical convergence, identification of the three limiting functionals, and construction of the row and column realizations. The spectral and Gaussian derivative estimates are proved in the library.
 
+### The concrete output martingale and terminal estimates
+
+- [History](RegularCapacity/GaussianPath/History.lean) proves independence of a future increment from the entire coordinate history using the scalar continuous modifications. [Output](RegularCapacity/GaussianPath/Output.lean) identifies the final clipped output and proves continuity all the way to time one.
+- [Condition](RegularCapacity/GaussianPath/Condition.lean) and [Martingale](RegularCapacity/GaussianPath/Martingale.lean) prove that each output coordinate is a bounded continuous martingale for this filtration. Conditional expectations are asserted at each fixed pair of times, with the Gaussian average furnishing the continuous version.
+- [Limits](RegularCapacity/GaussianPath/Limits.lean) and [Criteria](RegularCapacity/GaussianPath/Criteria.lean) prove the terminal energy and mean negative-part limits simultaneously on high-probability events for sequences of vanishing clipped cost. `Extract.of_outputs` supplies these two limits to the empirical argument. Identifying the stochastic integral and deriving the empirical equations remain open in this implementation.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
