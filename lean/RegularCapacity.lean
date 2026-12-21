@@ -20,6 +20,8 @@ import RegularCapacity.Gaussian.Exclusion
 import RegularCapacity.Gaussian.Spectral
 import RegularCapacity.Gaussian.Transfer
 import RegularCapacity.GaussianDual.Price
+import RegularCapacity.GaussianPath.Diagonal
+import RegularCapacity.GaussianPath.Upper
 import RegularCapacity.Gordon.Comparison
 import RegularCapacity.Gordon.Interval
 import RegularCapacity.Heat.Convex

@@ -347,6 +347,13 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Coordinate](RegularCapacity/HeatSpace/Coordinate.lean) splits a standard Gaussian into one coordinate and an independent orthogonal remainder. [Line](RegularCapacity/HeatSpace/Line.lean) differentiates the resulting one-dimensional integrals with a common bound. [Derivative](RegularCapacity/HeatSpace/Derivative.lean) proves the first-moment formula in every direction, including zero.
 - [Average](RegularCapacity/HeatSpace/Average.lean) transfers this representation to the normalized matrix design. [Matrix](RegularCapacity/HeatSpace/Matrix.lean) constructs the Jacobian of the clipped Gaussian average in raw coordinates at every positive smoothing scale. [Power](RegularCapacity/HeatSpace/Power.lean) proves directional energy measurability along continuous paths.
 
+### Gaussian exclusion conditional on empirical extraction
+
+- [Process](RegularCapacity/GaussianPath/Process.lean) constructs the scaled matrix process on canonical paths, identifies its endpoint law and proves that the normalized output bracket vanishes along **every** sequence of realizations in the regime.
+- [Mesh](RegularCapacity/GaussianPath/Mesh.lean) and [Selection](RegularCapacity/GaussianPath/Selection.lean) combine summable mesh errors with high-probability constraints. A fixed positive lower bound on the probability of simultaneous mesh control suffices. The onset of the error bound may depend on the mesh.
+- [Reduction](RegularCapacity/GaussianPath/Reduction.lean) constructs the common spectral event and reduces exclusion to `GaussianPath.Extraction` only for sequences of vanishing clipped cost. [Diagonal](RegularCapacity/GaussianPath/Diagonal.lean) gives a criterion using countably many mesh and test estimates.
+- [Upper](RegularCapacity/GaussianPath/Upper.lean) proves conditional exponential exclusion and a conditional upper bound for witnessed loads. The remaining hypothesis includes subsequential empirical convergence, identification of the three limiting functionals, and construction of the row and column realizations. The spectral and Gaussian derivative estimates are proved in the library.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
