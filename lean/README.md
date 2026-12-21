@@ -332,6 +332,11 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Paths](RegularCapacity/Restart/Paths.lean), [Code](RegularCapacity/Restart/Code.lean) and [Center](RegularCapacity/Restart/Center.lean) factor the terminal correction and each of its predictions through the initial margin and the stopped path. The resulting functions have the same square integrals and distances under the common product law.
 - [History](RegularCapacity/Restart/History.lean) and [Transfer](RegularCapacity/Restart/Transfer.lean) show that after rescaling the future increments of the original Brownian motion, the transferred rule has conditional mean zero given the entire history up to the switch. Each prediction is measurable at the corresponding physical time. No identification of the original probability spaces is needed.
 
+### The single-split characterization of the Brownian variational value
+
+- [Anchor](RegularCapacity/Splice/Anchor.lean) and [Correction](RegularCapacity/Splice/Correction.lean) construct one terminal correction on the target Brownian space. Its prediction at the switch is exactly the displacement. [After](RegularCapacity/Splice/After.lean) uses each transferred predictor as a competitor for orthogonal projection. [Before](RegularCapacity/Splice/Before.lean) uses the Gaussian prediction identity and the orthogonal energy decomposition for earlier times and the total constraint.
+- [Maximum](RegularCapacity/Splice/Maximum.lean) proves `Splice.realize` for arbitrary source and target probability spaces. `Splice.iff_value` states that on any space carrying a Brownian motion, a positive load passes the split test precisely when it is at most `Canonical.value`. `Splice.single_split` includes attainment with the first test tight. These conclusions concern the Brownian variational value. The separate scalar expected-deficit statement and the identification with the algorithmic threshold require additional arguments.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
