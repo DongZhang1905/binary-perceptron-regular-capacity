@@ -342,6 +342,11 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Window](RegularCapacity/WeakDerivative/Window.lean) and [Test](RegularCapacity/WeakDerivative/Test.lean) compare two smooth local averages of the difference between a function and the primitive of its weak derivative. [Constant](RegularCapacity/WeakDerivative/Constant.lean) uses monotonicity of the function and continuity of the primitive to conclude equality up to a constant at every point. [Representative](RegularCapacity/WeakDerivative/Representative.lean) removes the constant by oddness and identifies the Gaussian derivative energy.
 - [Test](RegularCapacity/SingleSplit/Test.lean) states the initialization inequalities with a weak derivative tested against smooth compactly supported functions. [Maximum](RegularCapacity/SingleSplit/Maximum.lean) proves `SingleSplit.iff_remaining` for every positive load and `SingleSplit.single_split` on the canonical space. No local absolute continuity of the input or tightness of the first inequality is assumed in the reverse direction.
 
+### Derivative of the Gaussian average
+
+- [Coordinate](RegularCapacity/HeatSpace/Coordinate.lean) splits a standard Gaussian into one coordinate and an independent orthogonal remainder. [Line](RegularCapacity/HeatSpace/Line.lean) differentiates the resulting one-dimensional integrals with a common bound. [Derivative](RegularCapacity/HeatSpace/Derivative.lean) proves the first-moment formula in every direction, including zero.
+- [Average](RegularCapacity/HeatSpace/Average.lean) transfers this representation to the normalized matrix design. [Matrix](RegularCapacity/HeatSpace/Matrix.lean) constructs the Jacobian of the clipped Gaussian average in raw coordinates at every positive smoothing scale. [Power](RegularCapacity/HeatSpace/Power.lean) proves directional energy measurability along continuous paths.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.

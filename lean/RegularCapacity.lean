@@ -23,6 +23,7 @@ import RegularCapacity.GaussianDual.Price
 import RegularCapacity.Gordon.Comparison
 import RegularCapacity.Gordon.Interval
 import RegularCapacity.Heat.Convex
+import RegularCapacity.HeatSpace.Power
 import RegularCapacity.Initialization.Column
 import RegularCapacity.Initialization.Projection
 import RegularCapacity.Midpoint.Rates
