@@ -320,6 +320,12 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Slice](RegularCapacity/Poincare/Slice.lean), [Replica](RegularCapacity/Poincare/Replica.lean) and [Conditional](RegularCapacity/Poincare/Conditional.lean) control the mean-square prediction error under Gaussian perturbations, including at the endpoints.
 - [Data](RegularCapacity/Prefix/Data.lean) allows slack in the first initialization test. [Prediction](RegularCapacity/Prefix/Prediction.lean) proves `Prefix.remaining`. With column variance time `F(s) = Q(1-v²)`, the row cost up to the split from that time is at most `(1-s)c²`. The argument uses the derivative test and the two conditional inequalities. It does not presuppose a feasible full path or numerical optimality.
 
+### Column construction for the reverse split implication
+
+- [State](RegularCapacity/Prefix/State.lean) extends the Gaussian conditional averages to a weakly continuous curve of laws up to the original output law. [Motion](RegularCapacity/Prefix/Motion.lean) gives the weak heat equation in the interior. [Speed](RegularCapacity/Prefix/Speed.lean) proves `c² ≤ F'(s) h(s)²` in the original parameter.
+- [Inverse](RegularCapacity/Prefix/Inverse.lean) constructs the inverse variance clock as an order isomorphism of closed intervals. [Substitution](RegularCapacity/Prefix/Substitution.lean) uses the one-dimensional change-of-variables theorem for integrals and integrability. Only continuity is required at the endpoints.
+- [Budget](RegularCapacity/Prefix/Budget.lean) bounds the total and all remaining costs through the split. [Suffix](RegularCapacity/Splice/Suffix.lean) and [Columns](RegularCapacity/Splice/Columns.lean) join this path to any compatible continuation, with exactly the prescribed rescaling of every tail integral. The construction does not require optimality of the continuation.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
