@@ -464,6 +464,12 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Samples](RegularCapacity/Readout/Samples.lean) proves by induction that the required innovations and both sets of directions can be approximated by those programs. The constants are fixed before the dimensions are chosen. [Observable](RegularCapacity/Readout/Observable.lean) returns to the product law of the input seed and matrix.
 - `Readout.signed_initializer` assumes only `0 < a` and `a < Canonical.value`. It supplies a positive margin and, for every target tolerance, a fixed program whose rounded output has normalized Euclidean shortfall below that tolerance with high probability. Its output before rounding is within the same normalized distance of the signs. This controls the aggregate deficit. Feasibility of every constraint requires repair.
 
+### Joint Lipschitz approximation of the initializer
+
+- [Nearest](RegularCapacity/Extension/Nearest.lean) proves nonexpansive projection onto vector balls and onto the operator norm ball in Frobenius distance. [Changes](RegularCapacity/Extension/Changes.lean) proves dimension-independent estimates for each instruction and extends the program globally. [Seeds](RegularCapacity/Extension/Seeds.lean) shows that the extension agrees with the program with high probability.
+- [Coordinate](RegularCapacity/Extension/Coordinate.lean) reserves one coordinate of the contracted vector and fills it to obtain squared norm exactly equal to the number of columns. The extra normalized error on a sign vector is at most θ + √(2θ) + 2/√N. The Lipschitz multiplier is at most 1 + 1/θ.
+- [Distance](RegularCapacity/Extension/Distance.lean) measures changes jointly in every raw matrix entry and every auxiliary normal. `Extension.regular_initializer` gives a single coupling of the signs, the regular approximation and the aggregate shortfall bound at each load strictly between zero and `Canonical.value`. `Regular.mean` and `Regular.frozen` also give normalization and Lipschitz control at fixed seed. Repair and finite precision are separate questions.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
