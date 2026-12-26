@@ -476,6 +476,12 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Iteration](RegularCapacity/Repair/Iteration.lean) gives an alternative to invoking a general LP algorithm. Choose a vertex by taking signs of the transpose applied to the current shortfall. Move a fixed fraction towards the corresponding feasible-box vertex and stop once the squared shortfall is small. The proof bounds the number of iterations by J N² and gives a common integer denominator at each step.
 - [Quantize](RegularCapacity/Repair/Quantize.lean) proves `Repair.Plan.spec` for downward entry rounding. Denominators at least N³ suffice for large N. For the choice N³ and mixing fraction 1/H, `Plan.grid` and `grid_exponent` bound the output denominator by two to a polynomial in N. This stage returns a cube point. Rounding it to signs and implementing the full algorithm require additional arguments.
 
+### Uniform small-ball bounds and a repaired Gaussian initializer
+
+- [Laplace](RegularCapacity/SmallBall/Laplace.lean) bounds the expected negative exponential of an absolute column projection using the second moment and a subgaussian MGF bound. Independence between columns turns this into an exponential lower-tail estimate.
+- [Count](RegularCapacity/SmallBall/Count.lean) rounds signed vectors towards zero. Two nonnegative digits encode the two parts of each coordinate. A product of finite geometric series bounds the cardinality at fixed total digit sum. [Uniform](RegularCapacity/SmallBall/Uniform.lean) transfers the bound from this grid to **all** unit directions of small ℓ₁ norm, even if selected after seeing the matrix. `SmallBall.Design.uniform` allows different entry laws.
+- [Settings](RegularCapacity/SmallBall/Settings.lean) combines this result with the regular initializer and the rational repair iteration. `SmallBall.gaussian_cube` gives a fixed positive margin in every row with high probability at each load strictly between zero and `Canonical.value`. For any tolerance, the cube point has small residual energy and lies close to one globally Lipschitz map. The cube point may have fractional coordinates.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
