@@ -482,6 +482,12 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Count](RegularCapacity/SmallBall/Count.lean) rounds signed vectors towards zero. Two nonnegative digits encode the two parts of each coordinate. A product of finite geometric series bounds the cardinality at fixed total digit sum. [Uniform](RegularCapacity/SmallBall/Uniform.lean) transfers the bound from this grid to **all** unit directions of small ℓ₁ norm, even if selected after seeing the matrix. `SmallBall.Design.uniform` allows different entry laws.
 - [Settings](RegularCapacity/SmallBall/Settings.lean) combines this result with the regular initializer and the rational repair iteration. `SmallBall.gaussian_cube` gives a fixed positive margin in every row with high probability at each load strictly between zero and `Canonical.value`. For any tolerance, the cube point has small residual energy and lies close to one globally Lipschitz map. The cube point may have fractional coordinates.
 
+### Deterministic partial coloring without evaluating exponentials
+
+- [Frame](RegularCapacity/Color/Frame.lean) builds the orthogonal projector by eliminating the initial vector and the protected rows from a coordinate face. [Select](RegularCapacity/Color/Select.lean) chooses the first projected coordinate satisfying an averaged quadratic bound, then orients it by a linear inequality.
+- The step updates each weight by the factor 1 − t + t². This dominates exp(−t) for |t| ≤ 1. The upper bound on total weight includes the change in squared norm and a strict time decrement. The added constant term in the potential gives a lower bound even when all entries of the weight vector decrease.
+- [Face](RegularCapacity/Color/Face.lean) counts protected rows and bounds the number of steps. [Invariant](RegularCapacity/Color/Invariant.lean) proves `Color.Phase.end_stage`. It handles rows that cross the threshold, preserves the initial inner product and leaves at most a quarter of the current scale active. Its hypotheses specify the row energies and scalar parameters of a single stage.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
