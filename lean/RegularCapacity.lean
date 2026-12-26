@@ -21,6 +21,7 @@ import RegularCapacity.Gaussian.Spectral
 import RegularCapacity.Gaussian.Transfer
 import RegularCapacity.GaussianDual.Price
 import RegularCapacity.GaussianPath.ClockEvents
+import RegularCapacity.GaussianPath.ColumnCurve
 import RegularCapacity.GaussianPath.Criteria
 import RegularCapacity.GaussianPath.Diagonal
 import RegularCapacity.GaussianPath.EmpiricalIto
