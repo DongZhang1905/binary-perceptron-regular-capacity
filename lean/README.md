@@ -543,6 +543,12 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Membership](RegularCapacity/Register/Membership.lean) constructs indicators for the active coordinates, protected rows and candidate columns. A coordinate is first precisely when it qualifies and no smaller index qualifies. An empty candidate set returns zero.
 - [Orient](RegularCapacity/Register/Orient.lean) chooses the sign and bounds the cost of all scalar comparisons and selection expressions by a polynomial in the dimensions and the input height.
 
+### Full register bounds for the Gaussian solver
+
+- [Adjust](RegularCapacity/Register/Adjust.lean) and [Stage](RegularCapacity/Register/Stage.lean) compose all updates, reusing each matrix pivot and each state. The fixed sequence includes comparisons for the changing active and protected sets.
+- [Digit](RegularCapacity/Register/Digit.lean) specifies the inputs as clamped integers and individual unbiased bits. `Register.polynomial` bounds the cost for every routine and table by C(M + N + 1)ʳ. The same assignments work for all answers and bit strings of that shape. `Register.below` achieves every positive load below the Brownian value. `Register.equality` identifies the exact supremum in this costed straight-line model.
+- The count charges arithmetic instructions, register reads and bit heights. The formal bound here is on the rational program, without a Turing-machine time simulation.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
@@ -553,4 +559,4 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 
 [SingleSplit.iff_remaining](RegularCapacity/SingleSplit/Maximum.lean) characterizes the positive loads of the Brownian remaining-variance problem using the weak derivative tests and [Continuation.Witness](RegularCapacity/Continuation/Witness.lean). The proof takes a direct route through a single terminal correction. The separate zero-infimum assertion for the scalar deficit still requires a proof.
 
-The finite-input Gaussian program supremum now agrees with the variational value. The full polynomial-time statement still needs a complexity proof for the internal arithmetic. Subgaussian transfer of the initializer also remains to be verified. The stationary checks cover one part of the lower bound. The remaining analytic estimates and Arb enclosures for both numerical bounds are outside Lean.
+The finite-input Gaussian program supremum agrees with the variational value, including a polynomial bound on the size and heights of the rational assignments. The deterministic subgaussian initializer still needs verification. The stationary checks cover one part of the lower bound. The remaining analytic estimates and Arb enclosures for both numerical bounds are outside Lean.

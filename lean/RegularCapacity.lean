@@ -64,6 +64,7 @@ import RegularCapacity.Projection.Lifts
 import RegularCapacity.Projection.Process
 import RegularCapacity.Projection.Scalar
 import RegularCapacity.Readout.Observable
+import RegularCapacity.Register.Digit
 import RegularCapacity.Register.Initial
 import RegularCapacity.Register.Orient
 import RegularCapacity.Remaining.Bound
