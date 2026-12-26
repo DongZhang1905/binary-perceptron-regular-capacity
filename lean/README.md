@@ -418,6 +418,11 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [SpatialDerivative](RegularCapacity/GaussianPath/SpatialDerivative.lean) extends simultaneous differentiability from a countable family by bounding the difference quotients uniformly in space. The variance functional is positive and yields a finite measure on the line. It vanishes throughout the initial plateau.
 - [DriftEnergy](RegularCapacity/GaussianPath/DriftEnergy.lean) proves the bound on the drift by Cauchy–Schwarz on cells and identifies its density by Hilbert space duality. `joint_budget` combines both fluxes with the empirical laws and the spectral inequality. From small signing cost along Gaussian experiments at positive load, `limit_of_small_cost` now produces the full column path and the joint budget. The weak row equation and the terminal projection are further steps.
 
+### Weak evolution and comparison for moving tests
+
+- [RowProbes](RegularCapacity/GaussianPath/RowProbes.lean) selects both test families at once and proves the row equation for compactly supported twice continuously differentiable tests, with a common full-measure set of times. [RowProblem](RegularCapacity/GaussianPath/RowProblem.lean) combines it with the endpoint laws, moment bounds and spectral budget in `evolution_of_small`.
+- [Moving](RegularCapacity/Action/Moving.lean) proves a chain rule for time-dependent tests with at most linear growth and bounded spatial derivatives. It uses uniform bounds on the derivatives of spatial truncations. [Local](RegularCapacity/Action/Local.lean) gives a comparison inequality for convex tests solving a backward equation. This is an interval estimate. A terminal construction satisfying all prediction times is still required.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
