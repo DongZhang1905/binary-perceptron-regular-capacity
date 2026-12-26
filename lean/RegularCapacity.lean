@@ -12,6 +12,7 @@ import RegularCapacity.Columns.Join
 import RegularCapacity.Connector.Duality
 import RegularCapacity.Continuation.Column
 import RegularCapacity.Continuation.Witness
+import RegularCapacity.Empirical.Full
 import RegularCapacity.Endpoint.LiftLimit
 import RegularCapacity.Endpoint.PartitionEvents
 import RegularCapacity.Endpoint.RateEvents

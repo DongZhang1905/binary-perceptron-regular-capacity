@@ -452,6 +452,12 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Resample](RegularCapacity/Replacement/Resample.lean) proves the conditional version using tests that do not read future coordinates. [Backward](RegularCapacity/Replacement/Backward.lean) installs the forward and transpose responses in reverse order, for arbitrary adapted directions. The resulting matrix is standard Gaussian even for each fixed auxiliary seed. `Replacement.joint` also proves the product law for a random seed.
 - [Scale](RegularCapacity/Replacement/Scale.lean) computes both actions of the rank-one change exactly. The reverse construction is a coupling for the analysis. It gives no algorithm access to the unobserved innovations.
 
+### Recovering the coupled matrix products
+
+- [High](RegularCapacity/Empirical/High.lean) transfers the strong law to a high probability filter on experiments of varying dimensions, with aspect tending to the specified load. [Metric](RegularCapacity/Empirical/Metric.lean) controls perturbations in Euclidean norm divided by the square root of the column count. [Operator](RegularCapacity/Empirical/Operator.lean) proves the Gram and cross moment limits and bounds the operator norm at each stage.
+- [Refresh](RegularCapacity/Empirical/Refresh.lean) and [Full](RegularCapacity/Empirical/Full.lean) track both matrix products through all earlier rank-one changes. The resulting formulas are `Empirical.forward` and `Empirical.backward`. The directions are normalized only in the limit. No finite-sample orthogonality is assumed.
+- `Empirical.ideal_shortfall` gives coupled signs with arbitrarily small normalized deficit at a fixed positive margin. These ideal signs use the latent innovations. Approximation by a program with access only to the seed and matrix, and the repair of individual constraints, are distinct steps.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
