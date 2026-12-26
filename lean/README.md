@@ -507,6 +507,12 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Routine](RegularCapacity/Precision/Routine.lean) proves `Precision.uniform` simultaneously for all admissible perturbations, so discretization can depend on the observed data. Its seed tolerance is fixed before the dimensions are chosen.
 - [Oracle](RegularCapacity/Precision/Oracle.lean) allows integer answers within one unit of N⁶ times the raw Gaussian entries. It uses integer square root for normalization and clamps answers at N⁸ + 1. `Precision.discrete` gives uniform success with this input convention, subject to the stated Euclidean perturbation of each seed block.
 
+### Finite random input
+
+- [Distribution](RegularCapacity/Bits/Distribution.lean) partitions the standard Gaussian line into equally likely dyadic cells. The midpoint representatives converge pointwise.
+- [Table](RegularCapacity/Bits/Table.lean) proves that rational tables can make the mean square error arbitrarily small. The inverse distribution function is used to prove existence of the finite table. The program reads a fixed number of fair bits per entry and performs a lookup.
+- [Coins](RegularCapacity/Bits/Coins.lean) proves the product law of all these bits and their independence from the raw matrix. `Bits.below` gives success for all admissible integer answers and approximation by the Lipschitz map on a common coupling. With k auxiliary blocks per side and m bits per coordinate the tape uses mk(M + N) bits. `Bits.capacity` and `Bits.maximum` identify this program supremum with both Brownian maxima. The cost of the internal rational arithmetic is a separate question.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
@@ -517,4 +523,4 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 
 [SingleSplit.iff_remaining](RegularCapacity/SingleSplit/Maximum.lean) characterizes the positive loads of the Brownian remaining-variance problem using the weak derivative tests and [Continuation.Witness](RegularCapacity/Continuation/Witness.lean). The proof takes a direct route through a single terminal correction. The separate zero-infimum assertion for the scalar deficit still requires a proof.
 
-The equality of this variational value with regular algorithmic capacity remains open in Lean. The Gaussian initializer, repair and rounding are proved below in exact arithmetic. Subgaussian transfer of the initializer and bit complexity remain to be verified. The stationary checks cover one part of the lower bound. The remaining analytic estimates and Arb enclosures for both numerical bounds are outside Lean.
+The finite-input Gaussian program supremum now agrees with the variational value. The full polynomial-time statement still needs a complexity proof for the internal arithmetic. Subgaussian transfer of the initializer also remains to be verified. The stationary checks cover one part of the lower bound. The remaining analytic estimates and Arb enclosures for both numerical bounds are outside Lean.
