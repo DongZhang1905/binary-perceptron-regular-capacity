@@ -531,6 +531,12 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Poly](RegularCapacity/Width/Poly.lean) builds bivariate resource bounds from nonnegative constants, dimensions, addition, multiplication and fixed powers. Each is bounded by C(M + N + 1)ʳ.
 - [Traces](RegularCapacity/Width/Traces.lean) proves `Width.polynomial` for every routine and table. A single polynomial bounds the heights of all initializer subexpressions, correction states, projections and rounding states for all possible integer answers and all random tapes. The resource bound is independent of the success event.
 
+### Arithmetic instructions
+
+- [Syntax](RegularCapacity/Register/Syntax.lean) defines expressions built from register reads, rational constants, arithmetic, floor and conditional selection. Each read or constant is charged for its bit height. `Expr.rat` bounds the numerator and denominator at each node. `Run` stores results for reuse and adds assignment costs.
+- [Scalar](RegularCapacity/Register/Scalar.lean) compiles scalar and vector operations, including comparisons, dot products and matrix multiplication, with explicit costs.
+- [Initial](RegularCapacity/Register/Initial.lean) gives polynomial expression costs for the fixed initializer. `Register.correct` compiles the correction as a bounded sequence of assignments on the preceding state, using the established uniform height bound.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
