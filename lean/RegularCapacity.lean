@@ -23,6 +23,7 @@ import RegularCapacity.Endpoint.RateEvents
 import RegularCapacity.Endpoint.Rates
 import RegularCapacity.Endpoint.RowLaw
 import RegularCapacity.Entropy.Tail
+import RegularCapacity.Exact.Success
 import RegularCapacity.Extension.Distance
 import RegularCapacity.Flow.Lower
 import RegularCapacity.Gaussian.Exclusion

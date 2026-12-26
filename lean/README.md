@@ -549,6 +549,12 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Digit](RegularCapacity/Register/Digit.lean) specifies the inputs as clamped integers and individual unbiased bits. `Register.polynomial` bounds the cost for every routine and table by C(M + N + 1)ʳ. The same assignments work for all answers and bit strings of that shape. `Register.below` achieves every positive load below the Brownian value. `Register.equality` identifies the exact supremum in this costed straight-line model.
 - The count charges arithmetic instructions, register reads and bit heights. The formal bound here is on the rational program, without a Turing-machine time simulation.
 
+### Executable rational solver
+
+- [Blocks](RegularCapacity/Exact/Blocks.lean) evaluates the finite vector program, reads clamped integers and performs the correction in rational arithmetic. The state is stored in vectors and a fixed point permits early termination.
+- [Projection](RegularCapacity/Exact/Projection.lean) computes the masked projection by matrix updates. [Cycle](RegularCapacity/Exact/Cycle.lean) implements the full walk, fixed-length binary indexing and the solver `Exact.solve`. Every operation in this evaluator is independent of the Gaussian probability space. `Exact.solve_eq` proves equality to the real-valued analysis for every input, including degenerate pivots and all comparison outcomes.
+- [Success](RegularCapacity/Exact/Success.lean) gives the polynomial rational assignment bound, `Exact.below`, `Exact.maximum`, `Exact.above` and `Exact.sandwich`. The latter applies to any load class containing the executable solvers and satisfying the necessary Lipschitz witness condition. The finite table and program are parameters selected existentially for a fixed load and accuracy. The interpreter does not find them from the load.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
