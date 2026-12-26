@@ -519,6 +519,12 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Cramer](RegularCapacity/Minor/Cramer.lean) identifies the recursive elimination with a projection having one integer denominator for all its entries. The determinant is used in the proof only.
 - [Eliminate](RegularCapacity/Minor/Eliminate.lean) gives a matrix fold with at most M + 1 pivots, so the implementation can reuse the previous matrix. With a common input denominator and integer numerators bounded by 2ᵗ, each intermediate projection has a common denominator and absolute numerators at most 2^((2N + 2t + 2)N). The bound is uniform over the active coordinates, protected rows, weights and current iterate, including dependent and zero constraints.
 
+### Heights in the rounding loop
+
+- [Common](RegularCapacity/Width/Common.lean) tracks a simultaneous denominator and absolute numerator bounds for entire arrays. The sum and partial sum rules preserve the denominator.
+- [Inverse](RegularCapacity/Width/Inverse.lean) covers rational division, flooring, matrix products, all projections and the internal weight updates. `Width.run_size` gives additive growth per step because the update factor has bounded height independently of the accumulated weights.
+- [Walk](RegularCapacity/Width/Walk.lean) bounds every stage, including the state, weights, all direction tests and the quantities compared to decide the sign of each step. These are worst-case bit bounds.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
