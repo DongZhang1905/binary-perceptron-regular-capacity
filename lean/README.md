@@ -1,6 +1,6 @@
 # Lean proofs for the binary perceptron
 
-This library checks results in *The Regular Algorithmic Capacity of the Binary Perceptron*. The [Gaussian obstruction](RegularCapacity/Action/Exclusion.lean) and the [single-split characterization](RegularCapacity/SingleSplit/Maximum.lean) are proved for the same Brownian variational value. A Lean proof of the equality between regular capacity and the variational optimum is still incomplete. The paper's numerical bounds still use the separate [Python verification programs](../README.md).
+This library checks results in *The Regular Algorithmic Capacity of the Binary Perceptron*. The [Gaussian obstruction](RegularCapacity/Action/Exclusion.lean) and the [single-split characterization](RegularCapacity/SingleSplit/Maximum.lean) are proved for the same Brownian variational value. The [Gaussian signing theorem](RegularCapacity/RowTail/Subset.lean) and [matching suprema](RegularCapacity/Attainment/Seed.lean) cover exact real inputs and arithmetic. A full bit-complexity proof of the paper's algorithmic equality remains open in this library. The paper's numerical bounds still use the separate [Python verification programs](../README.md).
 
 ## Build and check
 
@@ -494,6 +494,13 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Last](RegularCapacity/Color/Last.lean) returns signs, preserves all initial endpoints and bounds the Euclidean movement by the square root of the energy deficit plus 7. With initial deficit at most N/4ᵈ, the principal row loss is proportional to (d + 2)²/2ᵈ. The final rounding error tends to zero uniformly under the row hypotheses.
 - [Quantized](RegularCapacity/Color/Quantized.lean) transfers the guarantees from an entrywise rational approximation of the matrix to the original constraints. `Color.choose_scale` gives the rounding procedure for any fixed target loss. These are deterministic bounds under a simultaneous estimate on row subsets.
 
+### Feasible signs and matching Gaussian suprema in exact arithmetic
+
+- [Excess](RegularCapacity/RowTail/Excess.lean) controls all row subsets by summing only the positive excess above scale-dependent thresholds. The joint failure bound is B/N for at most BN rows. The entries can have different centered, variance-one subgaussian laws with a common MGF bound.
+- [Subset](RegularCapacity/RowTail/Subset.lean) combines this event with the corrected Gaussian initializer. `RowTail.gaussian_signs` proves that an explicit program returns signs satisfying **every** row at a fixed positive margin and approximates a single jointly Lipschitz map to any prescribed tolerance, with high probability.
+- [Seed](RegularCapacity/Attainment/Seed.lean) proves `Attainment.program_capacity`, `nearby_capacity` and `witness_capacity` by coupling the successful program to the same raw Gaussian trials as in the obstruction. The three suprema equal `Canonical.value`. `Attainment.maximum` identifies the two attained Brownian maxima. This does not assert that an algorithm succeeds at the boundary.
+- `Programs` here refers to the explicit family with exact real Gaussian inputs and exact arithmetic. The bit model, the deterministic algorithm for general subgaussian matrices, and the numerical enclosure have additional proof obligations.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
@@ -504,4 +511,4 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 
 [SingleSplit.iff_remaining](RegularCapacity/SingleSplit/Maximum.lean) characterizes the positive loads of the Brownian remaining-variance problem using the weak derivative tests and [Continuation.Witness](RegularCapacity/Continuation/Witness.lean). The proof takes a direct route through a single terminal correction. The separate zero-infimum assertion for the scalar deficit still requires a proof.
 
-The equality of this variational value with regular algorithmic capacity remains open in Lean. The Gaussian initializer is proved below in exact arithmetic. Outstanding steps include repair, subgaussian transfer and bit complexity. The stationary checks cover one part of the lower bound. The remaining analytic estimates and Arb enclosures for both numerical bounds are outside Lean.
+The equality of this variational value with regular algorithmic capacity remains open in Lean. The Gaussian initializer, repair and rounding are proved below in exact arithmetic. Subgaussian transfer of the initializer and bit complexity remain to be verified. The stationary checks cover one part of the lower bound. The remaining analytic estimates and Arb enclosures for both numerical bounds are outside Lean.
