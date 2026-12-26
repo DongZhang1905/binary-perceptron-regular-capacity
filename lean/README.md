@@ -470,6 +470,12 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Coordinate](RegularCapacity/Extension/Coordinate.lean) reserves one coordinate of the contracted vector and fills it to obtain squared norm exactly equal to the number of columns. The extra normalized error on a sign vector is at most θ + √(2θ) + 2/√N. The Lipschitz multiplier is at most 1 + 1/θ.
 - [Distance](RegularCapacity/Extension/Distance.lean) measures changes jointly in every raw matrix entry and every auxiliary normal. `Extension.regular_initializer` gives a single coupling of the signs, the regular approximation and the aggregate shortfall bound at each load strictly between zero and `Canonical.value`. `Regular.mean` and `Regular.frozen` also give normalization and Lipschitz control at fixed seed. Repair and finite precision are separate questions.
 
+### Raising every margin before rounding
+
+- [Box](RegularCapacity/Repair/Box.lean) proves a quantitative dual bound in each nonnegative direction. Under the small-ball inequality and a bound on the initial shortfall, `Repair.correction` gives a nearby cube point satisfying every margin constraint. [Robust](RegularCapacity/Repair/Robust.lean) tracks perturbations of the design, the center and the target.
+- [Iteration](RegularCapacity/Repair/Iteration.lean) gives an alternative to invoking a general LP algorithm. Choose a vertex by taking signs of the transpose applied to the current shortfall. Move a fixed fraction towards the corresponding feasible-box vertex and stop once the squared shortfall is small. The proof bounds the number of iterations by J N² and gives a common integer denominator at each step.
+- [Quantize](RegularCapacity/Repair/Quantize.lean) proves `Repair.Plan.spec` for downward entry rounding. Denominators at least N³ suffice for large N. For the choice N³ and mixing fraction 1/H, `Plan.grid` and `grid_exponent` bound the output denominator by two to a polynomial in N. This stage returns a cube point. Rounding it to signs and implementing the full algorithm require additional arguments.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.

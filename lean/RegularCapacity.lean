@@ -61,6 +61,7 @@ import RegularCapacity.Readout.Observable
 import RegularCapacity.Remaining.Bound
 import RegularCapacity.Remaining.Endpoint
 import RegularCapacity.Remaining.Maximizer
+import RegularCapacity.Repair.Quantize
 import RegularCapacity.Replacement.Scale
 import RegularCapacity.Response.Covariance
 import RegularCapacity.Restart.Transfer
