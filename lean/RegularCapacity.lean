@@ -28,6 +28,7 @@ import RegularCapacity.GaussianPath.Integration
 import RegularCapacity.GaussianPath.Joint
 import RegularCapacity.GaussianPath.Progressive
 import RegularCapacity.GaussianPath.RowCenter
+import RegularCapacity.GaussianPath.Secants
 import RegularCapacity.GaussianPath.Tests
 import RegularCapacity.GaussianPath.Upper
 import RegularCapacity.Gordon.Comparison

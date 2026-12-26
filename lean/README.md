@@ -395,6 +395,12 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Coordinate](RegularCapacity/GaussianPath/Coordinate.lean) bounds the contribution of the row drift and sums the terminal variances of the row martingales. It also compares the realized column bracket trace to the change in expected column energy. [Swing](RegularCapacity/GaussianPath/Swing.lean) controls the sum of coordinate oscillations even when evaluation times differ between coordinates.
 - [ClockEvents](RegularCapacity/GaussianPath/ClockEvents.lean) combines the normalized Brownian matrix bound, the two clocks and countably many empirical equations on a common selection. In this Gaussian heat-extension argument we use physical time plus **expected** normalized column energy as the deterministic time parameter. The realized trace error vanishes uniformly on the selected paths. `Extract.of_selected` still needs a deterministic limit and realization argument.
 
+### Limiting clocks and localized spectral bounds
+
+- [Sequential](RegularCapacity/LimitClock/Sequential.lean) constructs the two limiting clocks and their product on the entire real line. It supplies the integral representations for the earlier projection argument, including the initial plateau and the a.e. product rule.
+- [Synchronized](RegularCapacity/GaussianPath/Synchronized.lean) identifies realized bracket increments at moving times and verifies the block hypotheses with coordinatewise extrema. [LocalRates](RegularCapacity/GaussianPath/LocalRates.lean) combines the spectral event with all the trajectory estimates. Along a subsequence the normalized sum of coordinate oscillations tends to zero on shrinking cells at almost every time. The spectral bound and this property persist on every further subsequence.
+- [Secants](RegularCapacity/GaussianPath/Secants.lean) identifies the three rates on these cells. The theorem `prepare` produces the common sequence under the small-cost hypothesis. `Prepared.budget` and `Prepared.recovers` reduce recovery to the limits of the tested cell integrals and construction of the limiting laws and lifts. These limits and the lifts are separate obligations.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
