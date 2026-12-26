@@ -93,6 +93,7 @@ import RegularCapacity.Stochastic.Rate
 import RegularCapacity.Tightness.Secondary
 import RegularCapacity.Variance.Retiming
 import RegularCapacity.Variance.Speed
+import RegularCapacity.Width.Traces
 import RegularCapacity.Width.Walk
 
 /-! Lean proofs of selected components of the regular capacity argument.

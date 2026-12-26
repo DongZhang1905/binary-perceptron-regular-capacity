@@ -525,6 +525,12 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Inverse](RegularCapacity/Width/Inverse.lean) covers rational division, flooring, matrix products, all projections and the internal weight updates. `Width.run_size` gives additive growth per step because the update factor has bounded height independently of the accumulated weights.
 - [Walk](RegularCapacity/Width/Walk.lean) bounds every stage, including the state, weights, all direction tests and the quantities compared to decide the sign of each step. These are worst-case bit bounds.
 
+### Global register bounds
+
+- [Input](RegularCapacity/Width/Input.lean) treats arbitrary rational constants, lookup tables, the clamped input, every vector-program instruction and the complete correction descent.
+- [Poly](RegularCapacity/Width/Poly.lean) builds bivariate resource bounds from nonnegative constants, dimensions, addition, multiplication and fixed powers. Each is bounded by C(M + N + 1)ʳ.
+- [Traces](RegularCapacity/Width/Traces.lean) proves `Width.polynomial` for every routine and table. A single polynomial bounds the heights of all initializer subexpressions, correction states, projections and rounding states for all possible integer answers and all random tapes. The resource bound is independent of the success event.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
