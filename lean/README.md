@@ -456,7 +456,13 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 
 - [High](RegularCapacity/Empirical/High.lean) transfers the strong law to a high probability filter on experiments of varying dimensions, with aspect tending to the specified load. [Metric](RegularCapacity/Empirical/Metric.lean) controls perturbations in Euclidean norm divided by the square root of the column count. [Operator](RegularCapacity/Empirical/Operator.lean) proves the Gram and cross moment limits and bounds the operator norm at each stage.
 - [Refresh](RegularCapacity/Empirical/Refresh.lean) and [Full](RegularCapacity/Empirical/Full.lean) track both matrix products through all earlier rank-one changes. The resulting formulas are `Empirical.forward` and `Empirical.backward`. The directions are normalized only in the limit. No finite-sample orthogonality is assumed.
-- `Empirical.ideal_shortfall` gives coupled signs with arbitrarily small normalized deficit at a fixed positive margin. These ideal signs use the latent innovations. Approximation by a program with access only to the seed and matrix, and the repair of individual constraints, are distinct steps.
+- `Empirical.ideal_shortfall` gives coupled signs with arbitrarily small normalized deficit at a fixed positive margin. These ideal signs use the latent innovations. The next section proves approximation by a program with access only to the seed and matrix. Repair of individual constraints is a separate step.
+
+### An initializer with observable inputs
+
+- [Lattice](RegularCapacity/Readout/Lattice.lean) proves bounded piecewise affine approximation in square mean while respecting the allowed input history. [Code](RegularCapacity/Readout/Code.lean) defines rational vector programs using addition, positive parts, auxiliary normals, the normalized matrix and its transpose.
+- [Samples](RegularCapacity/Readout/Samples.lean) proves by induction that the required innovations and both sets of directions can be approximated by those programs. The constants are fixed before the dimensions are chosen. [Observable](RegularCapacity/Readout/Observable.lean) returns to the product law of the input seed and matrix.
+- `Readout.signed_initializer` assumes only `0 < a` and `a < Canonical.value`. It supplies a positive margin and, for every target tolerance, a fixed program whose rounded output has normalized Euclidean shortfall below that tolerance with high probability. Its output before rounding is within the same normalized distance of the signs. This controls the aggregate deficit. Feasibility of every constraint requires repair.
 
 ### Finite grids, perturbations and numerical implications
 
@@ -468,4 +474,4 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 
 [SingleSplit.iff_remaining](RegularCapacity/SingleSplit/Maximum.lean) characterizes the positive loads of the Brownian remaining-variance problem using the weak derivative tests and [Continuation.Witness](RegularCapacity/Continuation/Witness.lean). The proof takes a direct route through a single terminal correction. The separate zero-infimum assertion for the scalar deficit still requires a proof.
 
-The equality of this variational value with regular algorithmic capacity remains open in Lean. The main outstanding steps for attainability include the finite-dimensional algorithm, repair and subgaussian transfer, and the complexity and probability guarantees. The stationary checks cover one part of the lower bound. The remaining analytic estimates and Arb enclosures for both numerical bounds are outside Lean.
+The equality of this variational value with regular algorithmic capacity remains open in Lean. The Gaussian initializer is proved below in exact arithmetic. Outstanding steps include repair, subgaussian transfer and bit complexity. The stationary checks cover one part of the lower bound. The remaining analytic estimates and Arb enclosures for both numerical bounds are outside Lean.

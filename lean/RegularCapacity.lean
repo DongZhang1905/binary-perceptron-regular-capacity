@@ -56,6 +56,7 @@ import RegularCapacity.Projection.Canonical
 import RegularCapacity.Projection.Lifts
 import RegularCapacity.Projection.Process
 import RegularCapacity.Projection.Scalar
+import RegularCapacity.Readout.Observable
 import RegularCapacity.Remaining.Bound
 import RegularCapacity.Remaining.Endpoint
 import RegularCapacity.Remaining.Maximizer
