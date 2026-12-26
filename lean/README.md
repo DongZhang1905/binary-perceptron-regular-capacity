@@ -537,6 +537,12 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Scalar](RegularCapacity/Register/Scalar.lean) compiles scalar and vector operations, including comparisons, dot products and matrix multiplication, with explicit costs.
 - [Initial](RegularCapacity/Register/Initial.lean) gives polynomial expression costs for the fixed initializer. `Register.correct` compiles the correction as a bounded sequence of assignments on the preceding state, using the established uniform height bound.
 
+### Adaptive projection and comparison instructions
+
+- [Mask](RegularCapacity/Register/Mask.lean) proves that a fixed traversal of all rows, with unprotected rows replaced by zero, gives exactly the same projection as a dynamically chosen list. A stored matrix is updated once for each constraint.
+- [Membership](RegularCapacity/Register/Membership.lean) constructs indicators for the active coordinates, protected rows and candidate columns. A coordinate is first precisely when it qualifies and no smaller index qualifies. An empty candidate set returns zero.
+- [Orient](RegularCapacity/Register/Orient.lean) chooses the sign and bounds the cost of all scalar comparisons and selection expressions by a polynomial in the dimensions and the input height.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
