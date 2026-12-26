@@ -513,6 +513,12 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Table](RegularCapacity/Bits/Table.lean) proves that rational tables can make the mean square error arbitrarily small. The inverse distribution function is used to prove existence of the finite table. The program reads a fixed number of fair bits per entry and performs a lookup.
 - [Coins](RegularCapacity/Bits/Coins.lean) proves the product law of all these bits and their independence from the raw matrix. `Bits.below` gives success for all admissible integer answers and approximation by the Lipschitz map on a common coupling. With k auxiliary blocks per side and m bits per coordinate the tape uses mk(M + N) bits. `Bits.capacity` and `Bits.maximum` identify this program supremum with both Brownian maxima. The cost of the internal rational arithmetic is a separate question.
 
+### Bit size of the changing projection
+
+- [Integer](RegularCapacity/Minor/Integer.lean) removes redundant constraints after masking and scaling the rows. It bounds the nonzero integer determinant of the resulting Gram matrix.
+- [Cramer](RegularCapacity/Minor/Cramer.lean) identifies the recursive elimination with a projection having one integer denominator for all its entries. The determinant is used in the proof only.
+- [Eliminate](RegularCapacity/Minor/Eliminate.lean) gives a matrix fold with at most M + 1 pivots, so the implementation can reuse the previous matrix. With a common input denominator and integer numerators bounded by 2ᵗ, each intermediate projection has a common denominator and absolute numerators at most 2^((2N + 2t + 2)N). The bound is uniform over the active coordinates, protected rows, weights and current iterate, including dependent and zero constraints.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.

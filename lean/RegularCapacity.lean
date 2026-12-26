@@ -50,6 +50,7 @@ import RegularCapacity.HeatSpace.Power
 import RegularCapacity.Initialization.Column
 import RegularCapacity.Initialization.Projection
 import RegularCapacity.Midpoint.Rates
+import RegularCapacity.Minor.Eliminate
 import RegularCapacity.Motion.Joint
 import RegularCapacity.Obstruction.Separation
 import RegularCapacity.Obstruction.Upper
