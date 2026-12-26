@@ -1,6 +1,6 @@
 # Lean proofs for the binary perceptron
 
-This library checks selected arguments in *The Regular Algorithmic Capacity of the Binary Perceptron*. A Lean proof of the equality between regular capacity and the variational optimum is still incomplete. The paper's numerical bounds still use the separate [Python verification programs](../README.md).
+This library checks results in *The Regular Algorithmic Capacity of the Binary Perceptron*. The [Gaussian obstruction](RegularCapacity/Action/Exclusion.lean) and the [single-split characterization](RegularCapacity/SingleSplit/Maximum.lean) are proved for the same Brownian variational value. A Lean proof of the equality between regular capacity and the variational optimum is still incomplete. The paper's numerical bounds still use the separate [Python verification programs](../README.md).
 
 ## Build and check
 
@@ -347,7 +347,7 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Coordinate](RegularCapacity/HeatSpace/Coordinate.lean) splits a standard Gaussian into one coordinate and an independent orthogonal remainder. [Line](RegularCapacity/HeatSpace/Line.lean) differentiates the resulting one-dimensional integrals with a common bound. [Derivative](RegularCapacity/HeatSpace/Derivative.lean) proves the first-moment formula in every direction, including zero.
 - [Average](RegularCapacity/HeatSpace/Average.lean) transfers this representation to the normalized matrix design. [Matrix](RegularCapacity/HeatSpace/Matrix.lean) constructs the Jacobian of the clipped Gaussian average in raw coordinates at every positive smoothing scale. [Power](RegularCapacity/HeatSpace/Power.lean) proves directional energy measurability along continuous paths.
 
-### Gaussian exclusion conditional on empirical extraction
+### An earlier conditional route to Gaussian exclusion
 
 - [Process](RegularCapacity/GaussianPath/Process.lean) constructs the scaled matrix process on canonical paths, identifies its endpoint law and proves that the normalized output bracket vanishes along **every** sequence of realizations in the regime.
 - [Mesh](RegularCapacity/GaussianPath/Mesh.lean) and [Selection](RegularCapacity/GaussianPath/Selection.lean) combine summable mesh errors with high-probability constraints. A fixed positive lower bound on the probability of simultaneous mesh control suffices. The onset of the error bound may depend on the mesh.
@@ -358,7 +358,7 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 
 - [History](RegularCapacity/GaussianPath/History.lean) proves independence of a future increment from the entire coordinate history using the scalar continuous modifications. [Output](RegularCapacity/GaussianPath/Output.lean) identifies the final clipped output and proves continuity all the way to time one.
 - [Condition](RegularCapacity/GaussianPath/Condition.lean) and [Martingale](RegularCapacity/GaussianPath/Martingale.lean) prove that each output coordinate is a bounded continuous martingale for this filtration. Conditional expectations are asserted at each fixed pair of times, with the Gaussian average furnishing the continuous version.
-- [Limits](RegularCapacity/GaussianPath/Limits.lean) and [Criteria](RegularCapacity/GaussianPath/Criteria.lean) prove the terminal energy and mean negative-part limits simultaneously on high-probability events for sequences of vanishing clipped cost. `Extract.of_outputs` supplies these two limits to the empirical argument. The empirical equations require additional arguments.
+- [Limits](RegularCapacity/GaussianPath/Limits.lean) and [Criteria](RegularCapacity/GaussianPath/Criteria.lean) prove the terminal energy and mean negative-part limits simultaneously on high-probability events for sequences of vanishing clipped cost. `Extract.of_outputs` supplies these two limits to the empirical argument. The empirical equations are proved in the subsequent modules.
 
 ### Conditional mixed moments and the integrated Jacobian
 
@@ -387,19 +387,19 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 
 - [Envelope](RegularCapacity/Step/Envelope.lean) and the [Gaussian path bounds](RegularCapacity/GaussianPath/Envelope.lean) construct a single square-integrable majorant for all subintervals. [Characteristics](RegularCapacity/Step/Characteristics.lean) proves convergence of realized quadratic variation in mean square, including predictable bounded weights. [Accumulated](RegularCapacity/GaussianPath/Accumulated.lean) checks the hypotheses for both the output and the compensated row process.
 - [Taylor](RegularCapacity/Ito/Taylor.lean) derives the continuous-path formula for a twice continuously differentiable test using a modulus of continuity on each path. [Second](RegularCapacity/Ito/Second.lean) passes to a common subsequence for finite sums of dependent coordinates and applies Fatou's lemma.
-- [EmpiricalIto](RegularCapacity/GaussianPath/EmpiricalIto.lean) gives explicit mean-square error bounds. In `columns_weak` and `rows_weak` the endpoints of a deterministic interval may vary with the dimension. Column tests need bounded derivatives only on the cube. Row tests have bounded first and second derivatives. A limiting equation for a measure-valued path still requires extraction of empirical measures and identification of the limiting fluxes.
+- [EmpiricalIto](RegularCapacity/GaussianPath/EmpiricalIto.lean) gives explicit mean-square error bounds. In `columns_weak` and `rows_weak` the endpoints of a deterministic interval may vary with the dimension. Column tests need bounded derivatives only on the cube. Row tests have bounded first and second derivatives. The measure-valued limit and flux identification are proved below.
 
 ### Deterministic clocks and oscillation estimates
 
 - [Peak](RegularCapacity/Step/Peak.lean) proves an interval maximum inequality by tracking increases in finite running maxima, then passing to dense times. [EnergySlope](RegularCapacity/GaussianPath/EnergySlope.lean) uses Gaussian Poincaré and the full transpose Jacobian estimate. The normalized column energy has variance at most `4 L²/N`. The positive excess of squared displacement above its expected value at the right endpoint has maximal second moment at most `160 L²/N`.
 - [Coordinate](RegularCapacity/GaussianPath/Coordinate.lean) bounds the contribution of the row drift and sums the terminal variances of the row martingales. It also compares the realized column bracket trace to the change in expected column energy. [Swing](RegularCapacity/GaussianPath/Swing.lean) controls the sum of coordinate oscillations even when evaluation times differ between coordinates.
-- [ClockEvents](RegularCapacity/GaussianPath/ClockEvents.lean) combines the normalized Brownian matrix bound, the two clocks and countably many empirical equations on a common selection. In this Gaussian heat-extension argument we use physical time plus **expected** normalized column energy as the deterministic time parameter. The realized trace error vanishes uniformly on the selected paths. `Extract.of_selected` still needs a deterministic limit and realization argument.
+- [ClockEvents](RegularCapacity/GaussianPath/ClockEvents.lean) combines the normalized Brownian matrix bound, the two clocks and countably many empirical equations on a common selection. In this Gaussian heat-extension argument we use physical time plus **expected** normalized column energy as the deterministic time parameter. The realized trace error vanishes uniformly on the selected paths. The direct argument from `prepare` to `Action.threshold` below uses the deterministic limit.
 
 ### Limiting clocks and localized spectral bounds
 
 - [Sequential](RegularCapacity/LimitClock/Sequential.lean) constructs the two limiting clocks and their product on the entire real line. It supplies the integral representations for the earlier projection argument, including the initial plateau and the a.e. product rule.
 - [Synchronized](RegularCapacity/GaussianPath/Synchronized.lean) identifies realized bracket increments at moving times and verifies the block hypotheses with coordinatewise extrema. [LocalRates](RegularCapacity/GaussianPath/LocalRates.lean) combines the spectral event with all the trajectory estimates. Along a subsequence the normalized sum of coordinate oscillations tends to zero on shrinking cells at almost every time. The spectral bound and this property persist on every further subsequence.
-- [Secants](RegularCapacity/GaussianPath/Secants.lean) identifies the three rates on these cells. The theorem `prepare` produces the common sequence under the small-cost hypothesis. `Prepared.budget` and `Prepared.recovers` reduce recovery to the limits of the tested cell integrals and construction of the limiting laws and lifts. These limits and the lifts are separate obligations.
+- [Secants](RegularCapacity/GaussianPath/Secants.lean) identifies the three rates on these cells. The theorem `prepare` produces the common sequence under the small-cost hypothesis. `Prepared.budget` and `Prepared.recovers` reduce recovery to the limits of the tested cell integrals and construction of the limiting laws and lifts. The direct argument below proves the limits and uses a comparison in place of lifts.
 
 ### Identification of the column state and a direct prefix
 
@@ -410,7 +410,7 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 ### Recovery of the column equation and the margin laws
 
 - [Functional](RegularCapacity/Columns/Functional.lean) recovers a Borel family of probability laws for the rate. Positive functionals on second derivatives give the laws on intervals. Shrinking intervals and a common countable set of differentiability tests identify the derivative. [Pullback](RegularCapacity/GaussianPath/Pullback.lean) transports it back to the original clock, including flat portions. The theorem `with_columns` extracts the state and rate from the finite experiments, and `RowReads.budget` uses them with the row data.
-- [RowPopulation](RegularCapacity/GaussianPath/RowPopulation.lean) controls mean squared displacement and proves weak convergence at every time on one subsequence. [Marginals](RegularCapacity/GaussianPath/Marginals.lean) adds a Brownian maximal estimate at the origin to the common sample selection. The initial margin law is a point mass throughout the zero plateau, the terminal law is supported on nonnegative margins and the second moments are uniformly bounded. The row fluxes and the stochastic realization are separate steps.
+- [RowPopulation](RegularCapacity/GaussianPath/RowPopulation.lean) controls mean squared displacement and proves weak convergence at every time on one subsequence. [Marginals](RegularCapacity/GaussianPath/Marginals.lean) adds a Brownian maximal estimate at the origin to the common sample selection. The initial margin law is a point mass throughout the zero plateau, the terminal law is supported on nonnegative margins and the second moments are uniformly bounded. The row fluxes enter the weak equation below.
 
 ### Constructing the row fluxes and joint budget
 
@@ -421,12 +421,18 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 ### Weak evolution and comparison for moving tests
 
 - [RowProbes](RegularCapacity/GaussianPath/RowProbes.lean) selects both test families at once and proves the row equation for compactly supported twice continuously differentiable tests, with a common full-measure set of times. [RowProblem](RegularCapacity/GaussianPath/RowProblem.lean) combines it with the endpoint laws, moment bounds and spectral budget in `evolution_of_small`.
-- [Moving](RegularCapacity/Action/Moving.lean) proves a chain rule for time-dependent tests with at most linear growth and bounded spatial derivatives. It uses uniform bounds on the derivatives of spatial truncations. [Local](RegularCapacity/Action/Local.lean) gives a comparison inequality for convex tests solving a backward equation. This is an interval estimate. A terminal construction satisfying all prediction times is still required.
+- [Moving](RegularCapacity/Action/Moving.lean) proves a chain rule for time-dependent tests with at most linear growth and bounded spatial derivatives. It uses uniform bounds on the derivatives of spatial truncations. [Local](RegularCapacity/Action/Local.lean) gives a comparison inequality for convex tests solving a backward equation. The terminal construction below applies this estimate at finitely many prices.
 
 ### Prediction costs and finite multipliers
 
 - [Finite](RegularCapacity/Action/Finite.lean) proves separation for finite families of convex costs and the nearest-point argument for directed families. [Multipliers](RegularCapacity/Action/Multipliers.lean) obtains a single feasible terminal correction from all weighted tests. It also proves the energy inequality at an adapted displacement, including zero multipliers, and transports the remaining column budget through clocks with flat intervals.
 - [Observed](RegularCapacity/Action/Observed.lean) realizes the displacements and Gaussian heat steps on the canonical Brownian space. [MultiplierStep](RegularCapacity/Action/MultiplierStep.lean) proves the recursion for any number of checkpoints. The theorem `weighted` requires a one-interval backward comparison and smooth majorants of the terminal penalty.
+
+### Gaussian obstruction at the variational threshold
+
+- [Smooth](RegularCapacity/Action/Smooth.lean) proves the scalar quadratic envelope identities for positive and negative parameters, including the curvature margin and the inequality at a price change. [Penalty](RegularCapacity/Action/Penalty.lean) constructs a smooth majorant of the terminal negative part and proves the heat equation with the endpoint secant bounds.
+- [Family](RegularCapacity/Action/Family.lean) proves joint continuity of the maximizer and uniform time differentiation on compact spatial sets. This argument uses only two spatial derivatives. [Exclusion](RegularCapacity/Action/Exclusion.lean) constructs the moving tests and derives `Action.threshold` from the weak evolution by finite multipliers. It avoids a stochastic realization of the limiting row laws.
+- `Action.excluded`, `Action.separation`, `Action.exponential` and `Action.upper` prove the Gaussian obstruction **without an extraction hypothesis**. In particular, `Action.exponential` assumes only `Canonical.value < a`. The probability is over the normalized Gaussian design and an independent seed, and the nearby signing may depend on both. See [Trial](RegularCapacity/Obstruction/Seeds.lean), [near](RegularCapacity/Obstruction/Events.lean) and [Witnessed](RegularCapacity/Obstruction/Witness.lean) for the exact statements. This direct argument treats the martingales obtained by Gaussian smoothing of Lipschitz outputs. The more general endpoint lemma for arbitrary matrix martingales is a separate statement.
 
 ### Finite grids, perturbations and numerical implications
 
@@ -438,4 +444,4 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 
 [SingleSplit.iff_remaining](RegularCapacity/SingleSplit/Maximum.lean) characterizes the positive loads of the Brownian remaining-variance problem using the weak derivative tests and [Continuation.Witness](RegularCapacity/Continuation/Witness.lean). The proof takes a direct route through a single terminal correction. The separate zero-infimum assertion for the scalar deficit still requires a proof.
 
-The equality of this variational value with regular algorithmic capacity remains open in Lean. The main outstanding steps include the stochastic estimates and empirical limit behind the upper bound, the finite-dimensional algorithm, repair and subgaussian transfer, and the complexity and probability guarantees. The stationary checks cover one part of the lower bound. The remaining analytic estimates and Arb enclosures for both numerical bounds are outside Lean.
+The equality of this variational value with regular algorithmic capacity remains open in Lean. The main outstanding steps for attainability include the finite-dimensional algorithm, repair and subgaussian transfer, and the complexity and probability guarantees. The stationary checks cover one part of the lower bound. The remaining analytic estimates and Arb enclosures for both numerical bounds are outside Lean.
