@@ -423,6 +423,11 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [RowProbes](RegularCapacity/GaussianPath/RowProbes.lean) selects both test families at once and proves the row equation for compactly supported twice continuously differentiable tests, with a common full-measure set of times. [RowProblem](RegularCapacity/GaussianPath/RowProblem.lean) combines it with the endpoint laws, moment bounds and spectral budget in `evolution_of_small`.
 - [Moving](RegularCapacity/Action/Moving.lean) proves a chain rule for time-dependent tests with at most linear growth and bounded spatial derivatives. It uses uniform bounds on the derivatives of spatial truncations. [Local](RegularCapacity/Action/Local.lean) gives a comparison inequality for convex tests solving a backward equation. This is an interval estimate. A terminal construction satisfying all prediction times is still required.
 
+### Prediction costs and finite multipliers
+
+- [Finite](RegularCapacity/Action/Finite.lean) proves separation for finite families of convex costs and the nearest-point argument for directed families. [Multipliers](RegularCapacity/Action/Multipliers.lean) obtains a single feasible terminal correction from all weighted tests. It also proves the energy inequality at an adapted displacement, including zero multipliers, and transports the remaining column budget through clocks with flat intervals.
+- [Observed](RegularCapacity/Action/Observed.lean) realizes the displacements and Gaussian heat steps on the canonical Brownian space. [MultiplierStep](RegularCapacity/Action/MultiplierStep.lean) proves the recursion for any number of checkpoints. The theorem `weighted` requires a one-interval backward comparison and smooth majorants of the terminal penalty.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
