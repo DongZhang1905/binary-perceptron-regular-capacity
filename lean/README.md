@@ -440,6 +440,12 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Increments](RegularCapacity/Sampling/Increments.lean) constructs the two independent blocks of standard normal inputs and the extra orthogonal directions. [Represent](RegularCapacity/Sampling/Represent.lean) gives measurable, nonanticipative row controls with exact Gram matrix and squared scaled shortfall at most one grid step.
 - [Rotation](RegularCapacity/Sampling/Rotation.lean) prescribes each covariance exactly, including zero. A Gaussian rotation attenuates the available covariance while preserving the two marginals and the martingale constraint. These statements concern scalar controls before realization in a random matrix.
 
+### Joint scalar initialization
+
+- [UniformDraw](RegularCapacity/Sampling/UniformDraw.lean) proves the Gaussian probability integral transform and uses Mathlib's disintegration and measurable kernel representation to realize a transition by two standard normals.
+- [Tape](RegularCapacity/Sampling/Tape.lean) iterates the updates and checks the martingale condition given the entire history of both Gaussian inputs.
+- [Moments](RegularCapacity/Sampling/Moments.lean) proves orthonormality and all mixed moments needed for the forward calls. The terminal column sum is a sign almost surely. `Sampling.controls` derives both adapted systems at every nonnegative load strictly below `Canonical.value`, with the same positive margin for every mesh. This is a scalar statement. It does not assume an algorithm that samples a conditional distribution.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
