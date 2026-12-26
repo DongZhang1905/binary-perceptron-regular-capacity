@@ -24,6 +24,7 @@ import RegularCapacity.GaussianPath.ClockEvents
 import RegularCapacity.GaussianPath.ColumnCurve
 import RegularCapacity.GaussianPath.Criteria
 import RegularCapacity.GaussianPath.Diagonal
+import RegularCapacity.GaussianPath.DriftEnergy
 import RegularCapacity.GaussianPath.EmpiricalIto
 import RegularCapacity.GaussianPath.Integration
 import RegularCapacity.GaussianPath.Joint
