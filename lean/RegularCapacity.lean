@@ -55,6 +55,7 @@ import RegularCapacity.Obstruction.Upper
 import RegularCapacity.Polarization.Extension
 import RegularCapacity.Positive.Attainment
 import RegularCapacity.Positive.Budget
+import RegularCapacity.Precision.Oracle
 import RegularCapacity.Prefix.Prediction
 import RegularCapacity.Projection.Canonical
 import RegularCapacity.Projection.Lifts

@@ -501,6 +501,12 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Seed](RegularCapacity/Attainment/Seed.lean) proves `Attainment.program_capacity`, `nearby_capacity` and `witness_capacity` by coupling the successful program to the same raw Gaussian trials as in the obstruction. The three suprema equal `Canonical.value`. `Attainment.maximum` identifies the two attained Brownian maxima. This does not assert that an algorithm succeeds at the boundary.
 - `Programs` here refers to the explicit family with exact real Gaussian inputs and exact arithmetic. The bit model, the deterministic algorithm for general subgaussian matrices, and the numerical enclosure have additional proof obligations.
 
+### Stability and raw oracle precision
+
+- [Near](RegularCapacity/Precision/Near.lean) and [Jitter](RegularCapacity/Precision/Jitter.lean) control sign changes by the distance to the sign cube and the perturbation of the program. The same perturbed matrix is used for all products, the explicit correction and rounding. The positive margin is measured on the original design.
+- [Routine](RegularCapacity/Precision/Routine.lean) proves `Precision.uniform` simultaneously for all admissible perturbations, so discretization can depend on the observed data. Its seed tolerance is fixed before the dimensions are chosen.
+- [Oracle](RegularCapacity/Precision/Oracle.lean) allows integer answers within one unit of N⁶ times the raw Gaussian entries. It uses integer square root for normalization and clamps answers at N⁸ + 1. `Precision.discrete` gives uniform success with this input convention, subject to the stated Euclidean perturbation of each seed block.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
