@@ -434,6 +434,12 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Family](RegularCapacity/Action/Family.lean) proves joint continuity of the maximizer and uniform time differentiation on compact spatial sets. This argument uses only two spatial derivatives. [Exclusion](RegularCapacity/Action/Exclusion.lean) constructs the moving tests and derives `Action.threshold` from the weak evolution by finite multipliers. It avoids a stochastic realization of the limiting row laws.
 - `Action.excluded`, `Action.separation`, `Action.exponential` and `Action.upper` prove the Gaussian obstruction **without an extraction hypothesis**. In particular, `Action.exponential` assumes only `Canonical.value < a`. The probability is over the normalized Gaussian design and an independent seed, and the nearby signing may depend on both. See [Trial](RegularCapacity/Obstruction/Seeds.lean), [near](RegularCapacity/Obstruction/Events.lean) and [Witnessed](RegularCapacity/Obstruction/Witness.lean) for the exact statements. This direct argument treats the martingales obtained by Gaussian smoothing of Lipschitz outputs. The more general endpoint lemma for arbitrary matrix martingales is a separate statement.
 
+### Adapted row directions and matched column covariances
+
+- [History](RegularCapacity/Sampling/History.lean) proves the delayed budget for the sampled Brownian history. Below the variational value, a constant shift buys a fixed positive margin and leaves every prediction error unchanged.
+- [Increments](RegularCapacity/Sampling/Increments.lean) constructs the two independent blocks of standard normal inputs and the extra orthogonal directions. [Represent](RegularCapacity/Sampling/Represent.lean) gives measurable, nonanticipative row controls with exact Gram matrix and squared scaled shortfall at most one grid step.
+- [Rotation](RegularCapacity/Sampling/Rotation.lean) prescribes each covariance exactly, including zero. A Gaussian rotation attenuates the available covariance while preserving the two marginals and the martingale constraint. These statements concern scalar controls before realization in a random matrix.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
