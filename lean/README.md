@@ -488,6 +488,12 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - The step updates each weight by the factor 1 − t + t². This dominates exp(−t) for |t| ≤ 1. The upper bound on total weight includes the change in squared norm and a strict time decrement. The added constant term in the potential gives a lower bound even when all entries of the weight vector decrease.
 - [Face](RegularCapacity/Color/Face.lean) counts protected rows and bounds the number of steps. [Invariant](RegularCapacity/Color/Invariant.lean) proves `Color.Phase.end_stage`. It handles rows that cross the threshold, preserves the initial inner product and leaves at most a quarter of the current scale active. Its hypotheses specify the row energies and scalar parameters of a single stage.
 
+### Completing the signing at all scales
+
+- [Level](RegularCapacity/Color/Level.lean) verifies the parameters at each geometric scale. Each stage uses at most 33 N³ elementary moves. [Sum](RegularCapacity/Color/Sum.lean) bounds the sum of the losses and leaves at most 32 coordinates outside the endpoint buffers.
+- [Last](RegularCapacity/Color/Last.lean) returns signs, preserves all initial endpoints and bounds the Euclidean movement by the square root of the energy deficit plus 7. With initial deficit at most N/4ᵈ, the principal row loss is proportional to (d + 2)²/2ᵈ. The final rounding error tends to zero uniformly under the row hypotheses.
+- [Quantized](RegularCapacity/Color/Quantized.lean) transfers the guarantees from an entrywise rational approximation of the matrix to the original constraints. `Color.choose_scale` gives the rounding procedure for any fixed target loss. These are deterministic bounds under a simultaneous estimate on row subsets.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.

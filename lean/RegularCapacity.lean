@@ -8,6 +8,7 @@ import RegularCapacity.Bridge.Removal
 import RegularCapacity.Canonical.Invariance
 import RegularCapacity.Carry.Structure
 import RegularCapacity.Color.Invariant
+import RegularCapacity.Color.Quantized
 import RegularCapacity.Columns.Compactness
 import RegularCapacity.Columns.Join
 import RegularCapacity.Connector.Duality
