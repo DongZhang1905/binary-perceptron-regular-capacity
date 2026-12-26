@@ -58,6 +58,7 @@ import RegularCapacity.Projection.Scalar
 import RegularCapacity.Remaining.Bound
 import RegularCapacity.Remaining.Endpoint
 import RegularCapacity.Remaining.Maximizer
+import RegularCapacity.Replacement.Scale
 import RegularCapacity.Response.Covariance
 import RegularCapacity.Restart.Transfer
 import RegularCapacity.Retiming.Length

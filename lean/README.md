@@ -446,6 +446,12 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Tape](RegularCapacity/Sampling/Tape.lean) iterates the updates and checks the martingale condition given the entire history of both Gaussian inputs.
 - [Moments](RegularCapacity/Sampling/Moments.lean) proves orthonormality and all mixed moments needed for the forward calls. The terminal column sum is a sign almost surely. `Sampling.controls` derives both adapted systems at every nonnegative load strictly below `Canonical.value`, with the same positive margin for every mesh. This is a scalar statement. It does not assume an algorithm that samples a conditional distribution.
 
+### A reverse Gaussian construction
+
+- [Normal](RegularCapacity/Replacement/Normal.lean) proves from characteristic functions that refreshing the component of each row along a fixed direction preserves the Gaussian law. A zero direction leaves the row unchanged.
+- [Resample](RegularCapacity/Replacement/Resample.lean) proves the conditional version using tests that do not read future coordinates. [Backward](RegularCapacity/Replacement/Backward.lean) installs the forward and transpose responses in reverse order, for arbitrary adapted directions. The resulting matrix is standard Gaussian even for each fixed auxiliary seed. `Replacement.joint` also proves the product law for a random seed.
+- [Scale](RegularCapacity/Replacement/Scale.lean) computes both actions of the rank-one change exactly. The reverse construction is a coupling for the analysis. It gives no algorithm access to the unobserved innovations.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
