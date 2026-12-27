@@ -586,6 +586,13 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Optimal](RegularCapacity/Mesh/Optimal.lean) proves stationarity of this maximizer between consecutive prescribed marginals. The one-interval comparison gives `Mesh.iff_path`, an exact characterization of all attainable column covariance vectors on a finite grid.
 - [Tail](RegularCapacity/Mesh/Tail.lean) resamples the maximizing path to prove the equivalence between suffix constraints and early column times for a fixed row cost vector. [Mixing](RegularCapacity/Mesh/Mixing.lean) proves downward closure, convexity and compactness of the early column region. The compactness argument only uses upper semicontinuity at the original grid points.
 
+### Convex duality on a finite time grid
+
+- [Ladder](RegularCapacity/GridGame/Ladder.lean) decomposes a Hilbert-space correction into orthogonal increments. The first block includes the initial mean. Aligning all components, including any zero directions, computes the support function of the joint column constraint.
+- [Positive](RegularCapacity/GridGame/Positive.lean) proves closedness of the sum with the positive cone by a nested projection argument. The nearest point yields a strictly separating nonnegative test. [Residual](RegularCapacity/GridGame/Residual.lean) identifies the suffix sums with prediction errors and proves the equivalent convex decision problem.
+- [Dual](RegularCapacity/GridGame/Dual.lean) proves attainment of the maximal load, its normalized dual formula, and the equivalent maximum over simplex weights. The row infimum need not be attained for this proof. Upper semicontinuity suffices to maximize the difference of values.
+- [Upper](RegularCapacity/GridGame/Upper.lean) samples the Brownian prediction spaces at the grid points. This gives an upper bound on the continuous value, at most two and nonincreasing under refinement. The terminal block initially allows all square-integrable outputs.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
