@@ -599,6 +599,17 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Commute](RegularCapacity/GridObservation/Commute.lean) proves that conditioning a function of those increments on the full past only retains the observed prefix. It also identifies the weighted sum of independent normals with the Brownian endpoint.
 - [Equivalent](RegularCapacity/GridObservation/Equivalent.lean) transports a feasible row in one direction and normalized tests in the other. The equality `gaussian_capacity` identifies the Brownian grid bound with the game played on the finite product. The theorem `compress` transfers the row and all of its prediction bounds to a shorter interval.
 
+### End of the compressed row
+
+- [Parameters](RegularCapacity/Protection/Parameters.lean) accounts for all deterministic shifts and the square-integrable excess on successively shorter intervals. [Excess](RegularCapacity/Protection/Excess.lean) proves the Gaussian estimate from the moment generating function, with the increment variance bounded above.
+- [Partial](RegularCapacity/Protection/Partial.lean) proves simultaneous prediction inequalities for all truncations. The regular row is already known after compression. At earlier prediction times a quantitative inequality pays for the full cross term. The deficit tends to zero under a common family of closed constraints, giving an exactly feasible row.
+- [Grid](RegularCapacity/Protection/Grid.lean) proves the lag between row and column clocks for the stated geometric grid, including its shorter last interval. The argument applies from sixteen cells onwards.
+
+### Explicit time discretization
+
+- [Arc](RegularCapacity/Delay/Arc.lean) freezes a fraction of the terminal law and joins a prefix to the time-changed path. After adding the explicit reserve path, `Delay.delay` bounds every suffix, including times between grid nodes.
+- [Combine](RegularCapacity/GridEstimate/Combine.lean) proves the time discretization theorem for the capacity of the rational interpreter. `GridEstimate.discretization` gives both bounds with the original constants on the independent Gaussian grid. The width is at most `32 log(n)/n`, hence at most `1/(2k)` for `(128k)^2` steps. This controls time discretization alone. It does not solve the finite optimization problem to the remaining tolerance.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
