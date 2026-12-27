@@ -70,6 +70,7 @@ import RegularCapacity.Projection.Canonical
 import RegularCapacity.Projection.Lifts
 import RegularCapacity.Projection.Process
 import RegularCapacity.Projection.Scalar
+import RegularCapacity.RationalGame.Mesh
 import RegularCapacity.Readout.Observable
 import RegularCapacity.Register.Digit
 import RegularCapacity.Register.Initial

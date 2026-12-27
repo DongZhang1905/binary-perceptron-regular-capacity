@@ -630,6 +630,11 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Cells](RegularCapacity/ScaleGame/Cells.lean) proves a one-coordinate quadratic inequality. [Row](RegularCapacity/ScaleGame/Row.lean) applies it to a small mixture of a projected row and a fixed competitor in the box. Each round needs a row-program minimum and a one-sided comparison for every coordinate. This avoids selecting an exact row minimizer and permits zero weights.
 - [Energy](RegularCapacity/Regret/Energy.lean) sums the projected-step estimates including rounding. [Average](RegularCapacity/ScaleGame/Average.lean) uses a common scale and a common weight to bound the mean of the reported values directly between the target minus five tolerances and the target plus seven. [Transfer](RegularCapacity/ScaleGame/Transfer.lean) derives the row hypotheses from the two rounding estimates with an explicit inverse-polynomial mesh size.
 
+### Executable rational scan with two linear optimization routines as inputs
+
+- [Level](RegularCapacity/Regret/Level.lean) proves the simplex projection formula using active coordinates identified by testing the sum of positive parts at each input coordinate. [Bounds](RegularCapacity/Regret/Bounds.lean) controls the two rounded directions. [Run](RegularCapacity/Regret/Run.lean) proves the projected iteration bounds at the specified step size and iteration count.
+- [Project](RegularCapacity/RationalGame/Project.lean) implements the rational updates. [Iterate](RegularCapacity/RationalGame/Iterate.lean) stores states in finite vectors and accumulates the reported values. [Mesh](RegularCapacity/RationalGame/Mesh.lean) computes the number of cells using rational comparisons. Given a routine meeting `RationalGame.Input`, `RationalGame.interval` proves that the rational output contains `Exact.value` and has width at most `1/k`. This statement is conditional on the optimization specifications and does not evaluate the paper's decimal bounds.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
