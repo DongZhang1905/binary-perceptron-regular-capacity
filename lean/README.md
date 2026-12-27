@@ -696,6 +696,12 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Trajectory](RegularCapacity/BitLP/Trajectory.lean) specializes the bounds to the actual scales and simplex weights at every iteration.
 - [Polynomial](RegularCapacity/BitLP/Polynomial.lean) proves `BitLP.reduction`. The sum of the two input lengths plus two per round over the complete scan is at most `c k^d`, with constants independent of the correct optimizer. This controls both the number and sizes of LP queries. The runtime of a general polynomial-time LP solver is a separate result.
 
+### The scalar schedule at an optimizer
+
+- [Secant](RegularCapacity/ScalarClock/Secant.lean) constructs the schedule directly from the remaining costs `B,C` by solving `p(t) (C(0) - B(t p(t))) = C(0) - C(t)`. Concavity before contact yields monotonicity. The solution is Lipschitz, positive for positive times, and equal to one after contact.
+- [Rate](RegularCapacity/ScalarClock/Rate.lean) treats the change of variables for general nondecreasing absolutely continuous schedules, including a flat initial segment. The derivative-weighted image measure permits substitution at zero speed.
+- [Charge](RegularCapacity/ScalarClock/Charge.lean) proves the scalar energy identity for every Brownian optimizer. The derivative of the row energy is evaluated at the changed time only after transporting its exceptional set.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.

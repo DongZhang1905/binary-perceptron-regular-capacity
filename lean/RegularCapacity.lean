@@ -96,6 +96,7 @@ import RegularCapacity.Retiming.Stationary
 import RegularCapacity.RowLP.Forward
 import RegularCapacity.Sampling.Moments
 import RegularCapacity.Sampling.Rotation
+import RegularCapacity.ScalarClock.Charge
 import RegularCapacity.ScaleGame.Transfer
 import RegularCapacity.SingleSplit.Maximum
 import RegularCapacity.SmallBall.Settings
