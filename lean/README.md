@@ -640,6 +640,12 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Project](RegularCapacity/HeightGame/Project.lean) proves that a simplex offset requires a factor at most the number of coordinates in the common denominator. Rounding uses the fixed mesh denominator even when the unrounded direction has large denominators.
 - [State](RegularCapacity/HeightGame/State.lean) bounds the bit lengths of the state vectors and the row objective coefficients throughout the run. At the chosen tolerance the real round count equals an explicit natural polynomial in the number of cells and the grid parameter. The argument covers the outer updates. Bounds for the internal linear programs are separate.
 
+### From finite transition tables to martingales
+
+- [Atoms](RegularCapacity/FlowLP/Atoms.lean) gives identities for finite masses and expectations. It realizes each nonnegative vector on an independent Gaussian seed, allowing a conditioning event of mass zero.
+- [Cell](RegularCapacity/FlowLP/Cell.lean) proves both the table law and the conditional drift bound given the entire past. In the other direction, rounding two consecutive states of a martingale gives the two linear drift inequalities.
+- [Path](RegularCapacity/FlowLP/Path.lean) realizes all tables on one tape. The error between a simulated state at step `i` and the forecast of its terminal value is bounded almost surely by `(n-i)e` for one-step drift tolerance `e`. The hypotheses allow a free first row step.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
