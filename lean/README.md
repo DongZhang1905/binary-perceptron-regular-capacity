@@ -562,6 +562,18 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Smooth](RegularCapacity/Variation/Smooth.lean) treats scalar nonlinearities and a mean square loss. Only an energy bound is needed for the input of the mean square loss.
 - [Quadratic](RegularCapacity/Variation/Quadratic.lean) sums the absolute cubic error over the full rectangle. Three evaluations per entry yield a measurable quadratic interpolant with the same order of error.
 
+### Bounded inputs for the replacement argument
+
+- [Circuit](RegularCapacity/Guard/Circuit.lean) implements integer clipping using the original rational instructions, with bounds valid for nearby activations. [Available](RegularCapacity/Guard/Available.lean) controls the mean square cost of clipping at a fixed radius.
+- [Samples](RegularCapacity/Guard/Samples.lean) proves `Guard.program` at every positive load below the variational maximum. Every operand of a matrix multiplication can be bounded by a constant independent of dimension. The theorem `Guard.Safe.stable` gives simultaneous expansions after smoothing.
+- [Cubic](RegularCapacity/Spline/Cubic.lean) and [Scale](RegularCapacity/Spline/Scale.lean) construct a compact smoothing of the positive part, prove the uniform approximation bound and give a smooth test separating two loss thresholds.
+
+### Comparing independent designs
+
+- [Bias](RegularCapacity/Probe/Bias.lean) bounds the mean square error caused by smoothing a fixed program. [Compare](RegularCapacity/Probe/Compare.lean) constructs bounded tests uniformly in the dimension and the admissible tape. Both the column residual and the row deficit are outputs of guarded circuits.
+- [Cube](RegularCapacity/Hybrids/Cube.lean) interpolates expectations over the finite cube of hybrid laws. [Tail](RegularCapacity/Hybrids/Tail.lean) proves moment matching with an exponential bound for large entries. [Exchange](RegularCapacity/Hybrids/Exchange.lean) controls the difference of two product expectations with simultaneous variations at the same base point.
+- [Matrix](RegularCapacity/Hybrids/Matrix.lean) handles nonidentical marginals and proves that the error tends to zero. [Risk](RegularCapacity/Hybrids/Risk.lean) gives `Hybrids.both` for a fixed tape under a dimension-independent energy bound. It compares the probability of either initialization error exceeding the target to that at one quarter the tolerance under the reference design.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.

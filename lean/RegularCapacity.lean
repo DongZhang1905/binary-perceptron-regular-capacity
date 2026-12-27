@@ -48,6 +48,7 @@ import RegularCapacity.Gordon.Comparison
 import RegularCapacity.Gordon.Interval
 import RegularCapacity.Heat.Convex
 import RegularCapacity.HeatSpace.Power
+import RegularCapacity.Hybrids.Risk
 import RegularCapacity.Initialization.Column
 import RegularCapacity.Initialization.Projection
 import RegularCapacity.Midpoint.Rates
@@ -88,6 +89,7 @@ import RegularCapacity.Spectral.JointRisk
 import RegularCapacity.Spectral.Sequences
 import RegularCapacity.Splice.Columns
 import RegularCapacity.Splice.Maximum
+import RegularCapacity.Spline.Scale
 import RegularCapacity.Split.Before
 import RegularCapacity.Split.Necessary
 import RegularCapacity.Split.Perturbation
