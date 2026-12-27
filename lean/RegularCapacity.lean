@@ -56,6 +56,7 @@ import RegularCapacity.Minor.Eliminate
 import RegularCapacity.Motion.Joint
 import RegularCapacity.Obstruction.Separation
 import RegularCapacity.Obstruction.Upper
+import RegularCapacity.Period.Machine
 import RegularCapacity.Polarization.Extension
 import RegularCapacity.Positive.Attainment
 import RegularCapacity.Positive.Budget
