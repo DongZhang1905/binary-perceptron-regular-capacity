@@ -646,6 +646,12 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Cell](RegularCapacity/FlowLP/Cell.lean) proves both the table law and the conditional drift bound given the entire past. In the other direction, rounding two consecutive states of a martingale gives the two linear drift inequalities.
 - [Path](RegularCapacity/FlowLP/Path.lean) realizes all tables on one tape. The error between a simulated state at step `i` and the forecast of its terminal value is bounded almost surely by `(n-i)e` for one-step drift tolerance `e`. The hypotheses allow a free first row step.
 
+### Rational weights for normal input
+
+- [Kernel](RegularCapacity/NormalGrid/Kernel.lean) bounds `(1−t/k)^k` between `(1−t²/k) exp(−t)` and `exp(−t)` on the required interval.
+- [Scale](RegularCapacity/NormalGrid/Scale.lean) constructs a uniform grid on `[−32m,32m]` with `524288 m⁴` bins and proves that the representatives control the weight throughout each bin.
+- [Table](RegularCapacity/NormalGrid/Table.lean) gives the rational probabilities and a normalizing factor independent of the Gaussian density constant. It also provides the error allowances for discarding mass and the two tails. The grid sizes here give asymptotic estimates, not a prescription for high-precision numerical work.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
