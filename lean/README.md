@@ -652,6 +652,11 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Scale](RegularCapacity/NormalGrid/Scale.lean) constructs a uniform grid on `[−32m,32m]` with `524288 m⁴` bins and proves that the representatives control the weight throughout each bin.
 - [Table](RegularCapacity/NormalGrid/Table.lean) gives the rational probabilities and a normalizing factor independent of the Gaussian density constant. It also provides the error allowances for discarding mass and the two tails. The grid sizes here give asymptotic estimates, not a prescription for high-precision numerical work.
 
+### An explicit coupling to the rational normal table
+
+- [Area](RegularCapacity/NormalGrid/Area.lean) integrates the relative estimates, proves that the requested probability fits in each normal interval, and cuts off a measurable set of exactly this mass using the continuous normal distribution function.
+- [Reserve](RegularCapacity/NormalGrid/Reserve.lean) assigns all discarded inputs to the zero symbol. On each bin it charges the discarded fraction against a second moment, and outside the grid it uses an exponential majorant. `NormalGrid.coupling` proves that the root-mean-square error is at most `1/m` for every positive integer `m`. Both representatives and probabilities are explicit rationals. Only the coupling uses real quantiles.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
