@@ -98,6 +98,7 @@ import RegularCapacity.Sampling.Moments
 import RegularCapacity.Sampling.Rotation
 import RegularCapacity.ScalarClock.Charge
 import RegularCapacity.ScalarRow.Terminal
+import RegularCapacity.ScalarTest.Closure
 import RegularCapacity.ScaleGame.Transfer
 import RegularCapacity.SingleSplit.Maximum
 import RegularCapacity.SmallBall.Settings
