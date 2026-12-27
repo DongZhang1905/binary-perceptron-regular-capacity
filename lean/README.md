@@ -593,6 +593,12 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Dual](RegularCapacity/GridGame/Dual.lean) proves attainment of the maximal load, its normalized dual formula, and the equivalent maximum over simplex weights. The row infimum need not be attained for this proof. Upper semicontinuity suffices to maximize the difference of values.
 - [Upper](RegularCapacity/GridGame/Upper.lean) samples the Brownian prediction spaces at the grid points. This gives an upper bound on the continuous value, at most two and nonincreasing under refinement. The terminal block initially allows all square-integrable outputs.
 
+### Exact reduction to independent Gaussian observations
+
+- [Gaussian](RegularCapacity/GridObservation/Gaussian.lean) realizes the product of standard Gaussian measures by normalized Brownian increments on any strictly increasing grid. The same construction works on a compressed interval.
+- [Commute](RegularCapacity/GridObservation/Commute.lean) proves that conditioning a function of those increments on the full past only retains the observed prefix. It also identifies the weighted sum of independent normals with the Brownian endpoint.
+- [Equivalent](RegularCapacity/GridObservation/Equivalent.lean) transports a feasible row in one direction and normalized tests in the other. The equality `gaussian_capacity` identifies the Brownian grid bound with the game played on the finite product. The theorem `compress` transfers the row and all of its prediction bounds to a shorter interval.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.

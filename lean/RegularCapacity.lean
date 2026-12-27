@@ -47,6 +47,7 @@ import RegularCapacity.GaussianPath.Upper
 import RegularCapacity.Gordon.Comparison
 import RegularCapacity.Gordon.Interval
 import RegularCapacity.GridGame.Upper
+import RegularCapacity.GridObservation.Equivalent
 import RegularCapacity.Heat.Convex
 import RegularCapacity.HeatSpace.Power
 import RegularCapacity.Hybrids.Risk
