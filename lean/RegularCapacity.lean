@@ -26,6 +26,7 @@ import RegularCapacity.Entropy.Tail
 import RegularCapacity.Exact.Success
 import RegularCapacity.Extension.Distance
 import RegularCapacity.Flow.Lower
+import RegularCapacity.FlowLP.Column
 import RegularCapacity.FlowLP.Path
 import RegularCapacity.Gaussian.Exclusion
 import RegularCapacity.Gaussian.Spectral

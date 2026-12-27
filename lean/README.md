@@ -657,6 +657,12 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Area](RegularCapacity/NormalGrid/Area.lean) integrates the relative estimates, proves that the requested probability fits in each normal interval, and cuts off a measurable set of exactly this mass using the continuous normal distribution function.
 - [Reserve](RegularCapacity/NormalGrid/Reserve.lean) assigns all discarded inputs to the zero symbol. On each bin it charges the discarded fraction against a second moment, and outside the grid it uses an exponential majorant. `NormalGrid.coupling` proves that the root-mean-square error is at most `1/m` for every positive integer `m`. Both representatives and probabilities are explicit rationals. Only the coupling uses real quantiles.
 
+### Rounding and realizing the column program
+
+- [Forecast](RegularCapacity/FlowLP/Forecast.lean) constructs a chain from the terminal conditional expectations. One mixture with a chain revealing its sign immediately repairs all second-moment constraints. Its coordinate cost is at most the mixing weight.
+- [Values](RegularCapacity/FlowLP/Values.lean) controls correlations and second moments after quantizing the Gaussian and both states of a step.
+- [Column](RegularCapacity/FlowLP/Column.lean) uses a centered terminal sign law in place of reflection constraints. It proves the forward estimate with loss `2δ` per coordinate and realizes the positive parts in reverse with error at most `(2n+1)δ+θ`, where `θ` is the mixing weight. A single chain witnesses the reverse estimate simultaneously for all coordinates.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
