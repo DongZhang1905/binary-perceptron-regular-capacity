@@ -2,6 +2,7 @@ import RegularCapacity.Action.Exclusion
 import RegularCapacity.Action.Local
 import RegularCapacity.Action.MultiplierStep
 import RegularCapacity.Attainment.Seed
+import RegularCapacity.BitLP.Polynomial
 import RegularCapacity.Bits.Coins
 import RegularCapacity.Bounds.Scalar
 import RegularCapacity.Bridge.Local

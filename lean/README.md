@@ -689,6 +689,13 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Enumerate](RegularCapacity/Polytope/Enumerate.lean) constructs rational candidates by elimination, tests them on the original constraints and proves that the selected cost is no larger than that of any real feasible point.
 - [Value](RegularCapacity/Lattice/Value.lean) instantiates the two optimizations with this solver. For each positive rational `ε`, `Lattice.estimate_correct` proves `|estimate ε - Exact.value| ≤ ε`. The reference solver enumerates branches and gives no polynomial runtime bound. The separate reduction in [Scheme](RegularCapacity/Lattice/Scheme.lean) allows replacing it by any correct exact rational linear optimizer.
 
+### Total bit length of the linear programs
+
+- [Rational](RegularCapacity/BitLP/Rational.lean) bounds the binary lengths of the reduced numerators and denominators. It covers the normalized Gaussian probability table, state grids, mesh nodes and step coefficients.
+- [Row](RegularCapacity/BitLP/Row.lean) and [Matrix](RegularCapacity/BitLP/Matrix.lean) count inequalities and bound all constants, matrix entries and objective coefficients in the dense rational encoding.
+- [Trajectory](RegularCapacity/BitLP/Trajectory.lean) specializes the bounds to the actual scales and simplex weights at every iteration.
+- [Polynomial](RegularCapacity/BitLP/Polynomial.lean) proves `BitLP.reduction`. The sum of the two input lengths plus two per round over the complete scan is at most `c k^d`, with constants independent of the correct optimizer. This controls both the number and sizes of LP queries. The runtime of a general polynomial-time LP solver is a separate result.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
