@@ -663,6 +663,14 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Values](RegularCapacity/FlowLP/Values.lean) controls correlations and second moments after quantizing the Gaussian and both states of a step.
 - [Column](RegularCapacity/FlowLP/Column.lean) uses a centered terminal sign law in place of reflection constraints. It proves the forward estimate with loss `2δ` per coordinate and realizes the positive parts in reverse with error at most `(2n+1)δ+θ`, where `θ` is the mixing weight. A single chain witnesses the reverse estimate simultaneously for all coordinates.
 
+### Common precision and the row linear program
+
+- [Best](RegularCapacity/FlowLP/Best.lean) bounds the support value at an optimal column table. It also fixes one integer precision for both transition programs.
+- [Product](RegularCapacity/FlowLP/Product.lean) proves by integration over the second tape that predictions of functions of the first tape commute with the lift. The adjoint preserves the interval constraint and contracts each projected component separately.
+- [View](RegularCapacity/FlowLP/View.lean) uses the zero initial view. The first component includes the full first conditional mean. Each Gaussian innovation belongs exactly to its own component.
+- [Noise](RegularCapacity/RowLP/Noise.lean) represents the linear costs by squared norms on a single probability space. Approximating the square roots of the time increments from within the unit interval costs at most `2δ` in each norm.
+- [Forward](RegularCapacity/RowLP/Forward.lean) proves error at most `4δ` for a rounded row. Conversely, one projected terminal variable works at every step with error at most `(4n+2)δ`. The theorem `RowLP.controlled` supplies the resulting estimates to the scale optimization.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.

@@ -89,6 +89,7 @@ import RegularCapacity.Response.Covariance
 import RegularCapacity.Restart.Transfer
 import RegularCapacity.Retiming.Length
 import RegularCapacity.Retiming.Stationary
+import RegularCapacity.RowLP.Forward
 import RegularCapacity.Sampling.Moments
 import RegularCapacity.Sampling.Rotation
 import RegularCapacity.ScaleGame.Transfer
