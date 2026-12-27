@@ -683,6 +683,12 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Equivalent](RegularCapacity/FlowMatrix/Equivalent.lean) proves the correspondence with the transition problems, including existence of feasible inputs and comparison against all real feasible tables.
 - [Scheme](RegularCapacity/Lattice/Scheme.lean) specifies the rational data for both calls. Given a correct rational linear optimizer for bounded polyhedra, `Lattice.enclosure` produces an interval containing the capacity with width at most `1/k` for each positive integer `k`. No separate accuracy assumptions about the two calls enter this theorem.
 
+### Unconditional computability
+
+- [Pivot](RegularCapacity/Polytope/Pivot.lean) moves any feasible point to a tight inequality without increasing its linear cost. Substitution removes that coordinate.
+- [Enumerate](RegularCapacity/Polytope/Enumerate.lean) constructs rational candidates by elimination, tests them on the original constraints and proves that the selected cost is no larger than that of any real feasible point.
+- [Value](RegularCapacity/Lattice/Value.lean) instantiates the two optimizations with this solver. For each positive rational `ε`, `Lattice.estimate_correct` proves `|estimate ε - Exact.value| ≤ ε`. The reference solver enumerates branches and gives no polynomial runtime bound. The separate reduction in [Scheme](RegularCapacity/Lattice/Scheme.lean) allows replacing it by any correct exact rational linear optimizer.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
