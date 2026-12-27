@@ -102,6 +102,7 @@ import RegularCapacity.Static.Coupling
 import RegularCapacity.Stationary.Assemble
 import RegularCapacity.Stochastic.Rate
 import RegularCapacity.Tightness.Secondary
+import RegularCapacity.Truncated.Weights
 import RegularCapacity.Variance.Retiming
 import RegularCapacity.Variance.Speed
 import RegularCapacity.Variation.Quadratic

@@ -610,6 +610,12 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Arc](RegularCapacity/Delay/Arc.lean) freezes a fraction of the terminal law and joins a prefix to the time-changed path. After adding the explicit reserve path, `Delay.delay` bounds every suffix, including times between grid nodes.
 - [Combine](RegularCapacity/GridEstimate/Combine.lean) proves the time discretization theorem for the capacity of the rational interpreter. `GridEstimate.discretization` gives both bounds with the original constants on the independent Gaussian grid. The width is at most `32 log(n)/n`, hence at most `1/(2k)` for `(128k)^2` steps. This controls time discretization alone. It does not solve the finite optimization problem to the remaining tolerance.
 
+### Rational grids and truncation of the terminal row
+
+- [Mesh](RegularCapacity/RationalGrid/Mesh.lean) selects the first power of the rational ratio at or below the target, bounds the number of cells, and proves the minimum spacing. [Scale](RegularCapacity/RationalGrid/Scale.lean) matches the geometric protection argument to this horizon and proves both the rational-grid approximation and the existence of a common positive column vector.
+- [Buffer](RegularCapacity/Truncated/Buffer.lean) proves a quantitative implication from a small score to feasibility at a reduced load. The proof tests all normalized positive directions and never divides by an individual simplex coordinate.
+- [Weights](RegularCapacity/Truncated/Weights.lean) proves existence of a maximizing simplex weight and separation from the closed upper set of bounded rows. The theorem `Truncated.common` gives a single row and column that attain the required coordinatewise inequalities. The loss in `Truncated.quantitative` is the paper's factor `(1 - 4 m^5 ρ)^2`.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
