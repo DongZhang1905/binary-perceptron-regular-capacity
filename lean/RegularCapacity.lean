@@ -58,6 +58,7 @@ import RegularCapacity.HeightGame.State
 import RegularCapacity.Hybrids.Risk
 import RegularCapacity.Initialization.Column
 import RegularCapacity.Initialization.Projection
+import RegularCapacity.Lattice.Scheme
 import RegularCapacity.Mesh.Mixing
 import RegularCapacity.Midpoint.Rates
 import RegularCapacity.Minor.Eliminate
