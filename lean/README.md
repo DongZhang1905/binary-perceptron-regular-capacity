@@ -555,6 +555,13 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Projection](RegularCapacity/Exact/Projection.lean) computes the masked projection by matrix updates. [Cycle](RegularCapacity/Exact/Cycle.lean) implements the full walk, fixed-length binary indexing and the solver `Exact.solve`. Every operation in this evaluator is independent of the Gaussian probability space. `Exact.solve_eq` proves equality to the real-valued analysis for every input, including degenerate pivots and all comparison outcomes.
 - [Success](RegularCapacity/Exact/Success.lean) gives the polynomial rational assignment bound, `Exact.below`, `Exact.maximum`, `Exact.above` and `Exact.sandwich`. The latter applies to any load class containing the executable solvers and satisfying the necessary Lipschitz witness condition. The finite table and program are parameters selected existentially for a fixed load and accuracy. The interpreter does not find them from the load.
 
+### Matrix entry replacement
+
+- [Fan](RegularCapacity/Variation/Fan.lean) controls an entire array of variations by both the length of each row and the operator norm. The product estimate allows arbitrary bounded coefficients in the quadratic remainder.
+- [Jet](RegularCapacity/Variation/Jet.lean) proves that simultaneous second-order expansions are preserved under matrix multiplication, including the dependence of the operand on the matrix being changed.
+- [Smooth](RegularCapacity/Variation/Smooth.lean) treats scalar nonlinearities and a mean square loss. Only an energy bound is needed for the input of the mean square loss.
+- [Quadratic](RegularCapacity/Variation/Quadratic.lean) sums the absolute cubic error over the full rectangle. Three evaluations per entry yield a measurable quadratic interpolant with the same order of error.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
