@@ -85,6 +85,7 @@ import RegularCapacity.Retiming.Length
 import RegularCapacity.Retiming.Stationary
 import RegularCapacity.Sampling.Moments
 import RegularCapacity.Sampling.Rotation
+import RegularCapacity.ScaleGame.Transfer
 import RegularCapacity.SingleSplit.Maximum
 import RegularCapacity.SmallBall.Settings
 import RegularCapacity.Smoothing.Profile

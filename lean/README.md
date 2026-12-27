@@ -624,6 +624,12 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Reduce](RegularCapacity/Truncated/Reduce.lean) proves equality of the bounded tests on the two Gaussian spaces. The adjoint of the lift preserves both order bounds and contracts each orthogonal component.
 - [Forward](RegularCapacity/Truncated/Forward.lean) retains the original optimizer's column witness. The truncation error in each component is at most `m⁻¹⁰`, which gives `Truncated.true_trial` with tolerance `4/m⁹`. For `m ≥ 32` the proof includes trials below one half using only the coarse analytic lower bound on the capacity.
 
+### Rational score scan and the perspective argument
+
+- [Pass](RegularCapacity/RationalScan/Pass.lean) and [Index](RegularCapacity/RationalScan/Index.lean) bound both rational endpoints and implement the last-passing-index scan. The enclosure proof permits nonmonotone numerical errors. Starting at zero gives an unconditional choice of starting index even without using the fine numerical lower bound.
+- [Cells](RegularCapacity/ScaleGame/Cells.lean) proves a one-coordinate quadratic inequality. [Row](RegularCapacity/ScaleGame/Row.lean) applies it to a small mixture of a projected row and a fixed competitor in the box. Each round needs a row-program minimum and a one-sided comparison for every coordinate. This avoids selecting an exact row minimizer and permits zero weights.
+- [Energy](RegularCapacity/Regret/Energy.lean) sums the projected-step estimates including rounding. [Average](RegularCapacity/ScaleGame/Average.lean) uses a common scale and a common weight to bound the mean of the reported values directly between the target minus five tolerances and the target plus seven. [Transfer](RegularCapacity/ScaleGame/Transfer.lean) derives the row hypotheses from the two rounding estimates with an explicit inverse-polynomial mesh size.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
