@@ -671,6 +671,12 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Noise](RegularCapacity/RowLP/Noise.lean) represents the linear costs by squared norms on a single probability space. Approximating the square roots of the time increments from within the unit interval costs at most `2δ` in each norm.
 - [Forward](RegularCapacity/RowLP/Forward.lean) proves error at most `4δ` for a rounded row. Conversely, one projected terminal variable works at every step with error at most `(4n+2)δ`. The theorem `RowLP.controlled` supplies the resulting estimates to the scale optimization.
 
+### State grids and finite linear inequalities
+
+- [Points](RegularCapacity/Lattice/Points.lean) implements rational grids including both endpoints and zero. Integer square roots approximate the square roots of the mesh lengths from below.
+- [Forms](RegularCapacity/Polytope/Forms.lean) represents each inequality by a rational constant and a vector of rational coefficients. The same lists support rational evaluation and real feasibility tests.
+- [Vars](RegularCapacity/FlowMatrix/Vars.lean) indexes exactly the state masses and triple masses. It verifies the encoding of the starting distribution, both marginals and both signs of the drift constraint, including the free first row step. Every feasible table lies in the unit cube.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.

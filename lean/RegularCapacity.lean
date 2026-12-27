@@ -28,6 +28,7 @@ import RegularCapacity.Extension.Distance
 import RegularCapacity.Flow.Lower
 import RegularCapacity.FlowLP.Column
 import RegularCapacity.FlowLP.Path
+import RegularCapacity.FlowMatrix.Vars
 import RegularCapacity.Gaussian.Exclusion
 import RegularCapacity.Gaussian.Spectral
 import RegularCapacity.Gaussian.Transfer
