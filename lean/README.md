@@ -580,6 +580,12 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Stability](RegularCapacity/Period/Stability.lean) proves that one finite schedule works across all dimensions in the regime. [Transfer](RegularCapacity/Period/Transfer.lean) combines both initialization errors with the comparison estimate and repairs the resulting vector for every admissible input reading.
 - [Machine](RegularCapacity/Period/Machine.lean) implements the fixed schedule and specializes the rational register program to matrix inputs alone. In `Period.deterministic` a positive margin is chosen for each strictly subcritical positive load. For each uniform moment generating function bound, one fixed deterministic program works for every family of independent centered variance-one entries obeying that bound. The error probability tends to zero as the column count grows and the aspect ratio approaches the load.
 
+### Exact time grids for the columns
+
+- [Edge](RegularCapacity/Mesh/Edge.lean) treats a transition as a joint law of a box-valued initial state, an independent Gaussian and the next martingale state. A path through any prescribed list of these marginals exists, even at repeated grid times. Among such paths the total squared affinity has a maximizer.
+- [Optimal](RegularCapacity/Mesh/Optimal.lean) proves stationarity of this maximizer between consecutive prescribed marginals. The one-interval comparison gives `Mesh.iff_path`, an exact characterization of all attainable column covariance vectors on a finite grid.
+- [Tail](RegularCapacity/Mesh/Tail.lean) resamples the maximizing path to prove the equivalence between suffix constraints and early column times for a fixed row cost vector. [Mixing](RegularCapacity/Mesh/Mixing.lean) proves downward closure, convexity and compactness of the early column region. The compactness argument only uses upper semicontinuity at the original grid points.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
