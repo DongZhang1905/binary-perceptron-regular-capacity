@@ -635,6 +635,11 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Level](RegularCapacity/Regret/Level.lean) proves the simplex projection formula using active coordinates identified by testing the sum of positive parts at each input coordinate. [Bounds](RegularCapacity/Regret/Bounds.lean) controls the two rounded directions. [Run](RegularCapacity/Regret/Run.lean) proves the projected iteration bounds at the specified step size and iteration count.
 - [Project](RegularCapacity/RationalGame/Project.lean) implements the rational updates. [Iterate](RegularCapacity/RationalGame/Iterate.lean) stores states in finite vectors and accumulates the reported values. [Mesh](RegularCapacity/RationalGame/Mesh.lean) computes the number of cells using rational comparisons. Given a routine meeting `RationalGame.Input`, `RationalGame.interval` proves that the rational output contains `Exact.value` and has width at most `1/k`. This statement is conditional on the optimization specifications and does not evaluate the paper's decimal bounds.
 
+### Bit lengths in the outer iteration
+
+- [Project](RegularCapacity/HeightGame/Project.lean) proves that a simplex offset requires a factor at most the number of coordinates in the common denominator. Rounding uses the fixed mesh denominator even when the unrounded direction has large denominators.
+- [State](RegularCapacity/HeightGame/State.lean) bounds the bit lengths of the state vectors and the row objective coefficients throughout the run. At the chosen tolerance the real round count equals an explicit natural polynomial in the number of cells and the grid parameter. The argument covers the outer updates. Bounds for the internal linear programs are separate.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.

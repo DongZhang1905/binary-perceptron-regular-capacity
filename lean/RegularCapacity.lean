@@ -51,6 +51,7 @@ import RegularCapacity.GridGame.Upper
 import RegularCapacity.GridObservation.Equivalent
 import RegularCapacity.Heat.Convex
 import RegularCapacity.HeatSpace.Power
+import RegularCapacity.HeightGame.State
 import RegularCapacity.Hybrids.Risk
 import RegularCapacity.Initialization.Column
 import RegularCapacity.Initialization.Projection
