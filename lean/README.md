@@ -616,6 +616,14 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Buffer](RegularCapacity/Truncated/Buffer.lean) proves a quantitative implication from a small score to feasibility at a reduced load. The proof tests all normalized positive directions and never divides by an individual simplex coordinate.
 - [Weights](RegularCapacity/Truncated/Weights.lean) proves existence of a maximizing simplex weight and separation from the closed upper set of bounded rows. The theorem `Truncated.common` gives a single row and column that attain the required coordinatewise inequalities. The loss in `Truncated.quantitative` is the paper's factor `(1 - 4 m^5 ρ)^2`.
 
+### From predictable volatilities to bounded Gaussian rows
+
+- [Cell](RegularCapacity/StochasticTail/Cell.lean) identifies a single random predictable multiplier in both the integrand space and its stochastic integral. The dense span of rectangles has finitely many deterministic time breaks.
+- [Step](RegularCapacity/StochasticTail/Step.lean) clips each multiplier and iterates MathFin's one-cell exponential martingale result with the coefficient measurable at the left endpoint. [Moment](RegularCapacity/StochasticTail/Moment.lean) passes to the limit by the Itô isometry, an almost sure subsequence and Fatou's lemma. `StochasticTail.subgaussian` gives variance proxy one for every predictable volatility in the unit interval.
+- [Optimum](RegularCapacity/StochasticTail/Optimum.lean) applies this to the optimizing row, bounds its initial value and gives an explicit second-moment estimate for the overshoot.
+- [Reduce](RegularCapacity/Truncated/Reduce.lean) proves equality of the bounded tests on the two Gaussian spaces. The adjoint of the lift preserves both order bounds and contracts each orthogonal component.
+- [Forward](RegularCapacity/Truncated/Forward.lean) retains the original optimizer's column witness. The truncation error in each component is at most `m⁻¹⁰`, which gives `Truncated.true_trial` with tolerance `4/m⁹`. For `m ≥ 32` the proof includes trials below one half using only the coarse analytic lower bound on the capacity.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
