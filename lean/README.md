@@ -702,6 +702,24 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Rate](RegularCapacity/ScalarClock/Rate.lean) treats the change of variables for general nondecreasing absolutely continuous schedules, including a flat initial segment. The derivative-weighted image measure permits substitution at zero speed.
 - [Charge](RegularCapacity/ScalarClock/Charge.lean) proves the scalar energy identity for every Brownian optimizer. The derivative of the row energy is evaluated at the changed time only after transporting its exceptional set.
 
+### The optimal scalar row in Brownian time
+
+- [Weight](RegularCapacity/ScalarRow/Weight.lean) constructs deterministic predictable multipliers, disintegrates their energy, and identifies forecasts with stopped stochastic integrals in mean square.
+- [Inverse](RegularCapacity/ScalarRow/Inverse.lean) computes the remaining mass above each reference level. Integration against an arbitrary square integrable test justifies the exchange of the time and stochastic integrals.
+- [Terminal](RegularCapacity/ScalarRow/Terminal.lean) proves `ScalarRow.realize`. At each optimizer the adapted drift and predictable volatility correction recover the original terminal value exactly, spend the full instantaneous budget, and keep the volatility in the unit interval. Here stochastic integrals use the Brownian clock `r = q(t)`.
+
+### Reverse inequalities and full column paths
+
+- [Fiber](RegularCapacity/ScalarTest/Fiber.lean) disintegrates the covariation and gives the isometry at every time, allowing a flat initial clock.
+- [Terminal](RegularCapacity/ScalarTest/Terminal.lean) represents the terminal row and all of its innovations as tests. [Pairing](RegularCapacity/ScalarTest/Pairing.lean) turns the local price into simultaneous total and remaining energy bounds.
+- [Closure](RegularCapacity/ScalarTest/Closure.lean) proves `ScalarTest.threshold`. With full column paths, the infimum of the mean deficit vanishes exactly up to the variational value. Both the path and the row may vary with precision. The converse even attains zero with volatility in `[0,1]`. This relaxation uses column affinities directly and indexes its stochastic integral by Brownian time.
+
+### Stability and changes of the Gaussian driver
+
+- [Change](RegularCapacity/ScalarScale/Change.lean) and [Ratio](RegularCapacity/ScalarScale/Ratio.lean) prove a one-sided stability bound. For a measurable available speed `v` in the unit interval, scale both controls by the same ratio. The resulting mean deficit squared times the load is at most the integral of `(h-v)₊²`.
+- [Axis](RegularCapacity/Noise/Axis.lean) constructs the deterministic Itô isometry and proves density of initial intervals. [Normal](RegularCapacity/Noise/Normal.lean) verifies joint Gaussianity for arbitrary families in the closed span of Brownian observations.
+- [Future](RegularCapacity/Noise/Future.lean) turns each deterministic isometry into a Brownian driver on the same probability space and proves how deterministic integrals transform. Support criteria give the two inclusions between histories.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
