@@ -734,6 +734,12 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Batch](RegularCapacity/Pulse/Batch.lean) represents finite, independent initial randomization. The unit-rate condition is checked after averaging, with the original branch-specific Itô integrands.
 - [Continuity](RegularCapacity/Pulse/Continuity.lean) proves a quantitative normalization theorem for such mixtures with positive density and small cumulative variance error. The estimate controls the one-sided L² error of the mean and every bounded 1-Lipschitz test at every time. [Sign](RegularCapacity/Warp/Sign.lean) implements the final deterministic change of sign of the driver.
 
+### The energy criterion on a uniform grid
+
+- [Grid](RegularCapacity/Panel/Grid.lean) normalizes the regularized squared mean speed separately on each cell. [Fit](RegularCapacity/Panel/Fit.lean) uses two clocks, one for the actual mean and one for the target. Both fix each grid point. If the integral of the actual square dominates that of the target in every cell, the squared one-sided error after the change of time is at most the regularization parameter. One unit noise direction per cell suffices for this lower bound.
+- [Law](RegularCapacity/Panel/Law.lean) controls the bounded Lipschitz tests between grid points. [Sparse](RegularCapacity/Slide/Sparse.lean) makes an explicit joint choice of the tolerances.
+- [Balance](RegularCapacity/Seed/Balance.lean) proves that the sign of the terminal Brownian observation has a strictly positive variance density almost everywhere. [Mix](RegularCapacity/Seed/Mix.lean) gives the approximation theorem for any path admitting the specified finite-grid signs. A rare independent choice of this reference sign makes the clock invertible.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
