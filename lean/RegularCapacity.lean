@@ -72,6 +72,7 @@ import RegularCapacity.Obstruction.Separation
 import RegularCapacity.Obstruction.Upper
 import RegularCapacity.Period.Machine
 import RegularCapacity.Physical.Isometry
+import RegularCapacity.Physical.Threshold
 import RegularCapacity.Polarization.Extension
 import RegularCapacity.Positive.Attainment
 import RegularCapacity.Positive.Budget

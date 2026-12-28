@@ -763,6 +763,12 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Slice](RegularCapacity/Physical/Slice.lean) proves that the graph of the square-root weighted substitution in predictable L² is closed. The change-of-variables identity is used only where the clock is moving.
 - [Rectangle](RegularCapacity/Physical/Rectangle.lean) proves the substitution on predictable rectangles, even when the chosen time has several preimages. [Isometry](RegularCapacity/Physical/Isometry.lean) extends the integral identity and the time-slice formula to every predictable square-integrable integrand.
 
+### Physical-time controls and the exact capacity
+
+- [Fiber](RegularCapacity/Physical/Fiber.lean) proves the conditional pairing with adapted controls by splitting a transported stochastic integral at a deterministic time. The future part is orthogonal to the entire incoming information. [Row](RegularCapacity/Physical/Row.lean) recovers a nonnegative predictable volatility, including the zero-clock convention, and its exact contribution to the cost. A drift is recorded as a time-measurable adapted L² class.
+- [Pair](RegularCapacity/Physical/Pair.lean) proves the two quadratic bounds after conditional projection and shows that projection cannot increase the expected deficit. [Construction](RegularCapacity/Physical/Construction.lean) transports a normalized optimizer in the opposite direction with the same budget and terminal value.
+- [Threshold](RegularCapacity/Physical/Threshold.lean) proves `Physical.maximum` for the zero-deficit formulation with a finite independent column seed (a uniform mixture) and a natural row filtration. The maximum equals `Exact.value`. The strictly positive deficit in `Physical.separated` holds uniformly over filtered Brownian spaces above this value.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
