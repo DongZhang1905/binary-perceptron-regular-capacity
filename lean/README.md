@@ -757,6 +757,12 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Natural](RegularCapacity/Leaf/Natural.lean) identifies the two stochastic integral constructions and mixes the transition plans, allowing nonunit branch rates and distinct Brownian drivers.
 - [Factor](RegularCapacity/Value/Factor.lean) proves `Value.threshold` with Brownian columns and the row noise on its variance clock. `Value.filtered` transfers each admissible filtered column and normalized row to a single canonical space before the compactness step. The upper exclusion thus permits varying underlying spaces. The conversion of general controls in physical time is separate.
 
+### Brownian time change with stopped intervals
+
+- [Axis](RegularCapacity/Physical/Axis.lean) identifies deterministic integrals in the natural and enlarged filtrations. It constructs both directions of the time change, with a positive derivative required only to invert it. The past of the changed process at the new time is observable in the original filtration up to null sets.
+- [Slice](RegularCapacity/Physical/Slice.lean) proves that the graph of the square-root weighted substitution in predictable L² is closed. The change-of-variables identity is used only where the clock is moving.
+- [Rectangle](RegularCapacity/Physical/Rectangle.lean) proves the substitution on predictable rectangles, even when the chosen time has several preimages. [Isometry](RegularCapacity/Physical/Isometry.lean) extends the integral identity and the time-slice formula to every predictable square-integrable integrand.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
