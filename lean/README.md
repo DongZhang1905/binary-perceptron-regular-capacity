@@ -751,6 +751,12 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Mesh](RegularCapacity/Subpath/Mesh.lean) starts with second moments equal to time and an attainable one-step Gaussian score on each interval. The supporting lines of the square give additive inequalities on the grid.
 - [GridLimit](RegularCapacity/Subpath/GridLimit.lean) uses inner grid intervals and upper semicontinuity for the affinity budget on a fixed outer interval. The limiting state laws agree at every time. The derivatives of two fixed primitives exist on a common full-measure set, where the slope parameter can then be chosen pointwise. Thus `Subpath.Curve.realize` gives a full path with squared affinity dominating the squared input mean almost everywhere.
 
+### Filtered column martingales and the row variance clock
+
+- [Density](RegularCapacity/Leaf/Density.lean) computes the two rates of a predictable integrand on any filtered Brownian space. [Increment](RegularCapacity/Leaf/Increment.lean) pairs its martingale with the fresh normalized increment and reflects that increment when needed. The terminal sign and unit rate imply the full column equation with the same state laws and the required affinity inequality, without a representation property for the enlarged filtration.
+- [Natural](RegularCapacity/Leaf/Natural.lean) identifies the two stochastic integral constructions and mixes the transition plans, allowing nonunit branch rates and distinct Brownian drivers.
+- [Factor](RegularCapacity/Value/Factor.lean) proves `Value.threshold` with Brownian columns and the row noise on its variance clock. `Value.filtered` transfers each admissible filtered column and normalized row to a single canonical space before the compactness step. The upper exclusion thus permits varying underlying spaces. The conversion of general controls in physical time is separate.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.

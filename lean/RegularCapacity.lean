@@ -124,6 +124,7 @@ import RegularCapacity.Subpath.GridLimit
 import RegularCapacity.Tightness.Secondary
 import RegularCapacity.Truncated.Forward
 import RegularCapacity.Truncated.Weights
+import RegularCapacity.Value.Factor
 import RegularCapacity.Variance.Retiming
 import RegularCapacity.Variance.Speed
 import RegularCapacity.Variation.Quadratic
