@@ -740,6 +740,12 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Law](RegularCapacity/Panel/Law.lean) controls the bounded Lipschitz tests between grid points. [Sparse](RegularCapacity/Slide/Sparse.lean) makes an explicit joint choice of the tolerances.
 - [Balance](RegularCapacity/Seed/Balance.lean) proves that the sign of the terminal Brownian observation has a strictly positive variance density almost everywhere. [Mix](RegularCapacity/Seed/Mix.lean) gives the approximation theorem for any path admitting the specified finite-grid signs. A rare independent choice of this reference sign makes the clock invertible.
 
+### Brownian realization of any full column path
+
+- [Pairs](RegularCapacity/Weave/Pairs.lean) interleaves the normal coordinates and auxiliary randomizers in the two halves of each cell. [Project](RegularCapacity/Weave/Project.lean) proves that conditioning the sign on the full Brownian history at a knot recovers the sampled state. The first half supplies the prescribed covariance.
+- [Realization](RegularCapacity/Weave/Realization.lean) discharges the grid hypothesis in `Seed.uniform`. For every full path, every positive tolerance admits a finite uniform mixture of centered sign martingales. Its second moment grows at unit speed. Its mean integrand is nonnegative, the squared one-sided loss is at most the tolerance, and the same tolerance works for all unit bounded Lipschitz tests at all times. A fixed normalized row schedule then suffices for all positive deficit tolerances at or below the threshold.
+- [Marginal](RegularCapacity/Weave/Marginal.lean) proves `Weave.sequence`, including weak convergence in the topology of probability measures for every time. This proof of the column approximation lemma uses the finite transition theorem in place of smoothing by a diffusion.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.

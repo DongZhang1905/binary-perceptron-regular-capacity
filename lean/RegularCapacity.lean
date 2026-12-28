@@ -126,6 +126,7 @@ import RegularCapacity.Truncated.Weights
 import RegularCapacity.Variance.Retiming
 import RegularCapacity.Variance.Speed
 import RegularCapacity.Variation.Quadratic
+import RegularCapacity.Weave.Marginal
 import RegularCapacity.Width.Traces
 import RegularCapacity.Width.Walk
 
