@@ -746,6 +746,11 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Realization](RegularCapacity/Weave/Realization.lean) discharges the grid hypothesis in `Seed.uniform`. For every full path, every positive tolerance admits a finite uniform mixture of centered sign martingales. Its second moment grows at unit speed. Its mean integrand is nonnegative, the squared one-sided loss is at most the tolerance, and the same tolerance works for all unit bounded Lipschitz tests at all times. A fixed normalized row schedule then suffices for all positive deficit tolerances at or below the threshold.
 - [Marginal](RegularCapacity/Weave/Marginal.lean) proves `Weave.sequence`, including weak convergence in the topology of probability measures for every time. This proof of the column approximation lemma uses the finite transition theorem in place of smoothing by a diffusion.
 
+### From Gaussian transitions back to a full path
+
+- [Mesh](RegularCapacity/Subpath/Mesh.lean) starts with second moments equal to time and an attainable one-step Gaussian score on each interval. The supporting lines of the square give additive inequalities on the grid.
+- [GridLimit](RegularCapacity/Subpath/GridLimit.lean) uses inner grid intervals and upper semicontinuity for the affinity budget on a fixed outer interval. The limiting state laws agree at every time. The derivatives of two fixed primitives exist on a common full-measure set, where the slope parameter can then be chosen pointwise. Thus `Subpath.Curve.realize` gives a full path with squared affinity dominating the squared input mean almost everywhere.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.

@@ -120,6 +120,7 @@ import RegularCapacity.Split.Perturbation
 import RegularCapacity.Static.Coupling
 import RegularCapacity.Stationary.Assemble
 import RegularCapacity.Stochastic.Rate
+import RegularCapacity.Subpath.GridLimit
 import RegularCapacity.Tightness.Secondary
 import RegularCapacity.Truncated.Forward
 import RegularCapacity.Truncated.Weights
