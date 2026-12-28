@@ -102,6 +102,7 @@ import RegularCapacity.ScalarRow.Terminal
 import RegularCapacity.ScalarTest.Closure
 import RegularCapacity.ScaleGame.Transfer
 import RegularCapacity.SingleSplit.Maximum
+import RegularCapacity.Slide.Average
 import RegularCapacity.SmallBall.Settings
 import RegularCapacity.Smoothing.Profile
 import RegularCapacity.Spectral.Fixed

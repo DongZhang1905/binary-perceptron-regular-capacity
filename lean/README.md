@@ -720,6 +720,13 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Axis](RegularCapacity/Noise/Axis.lean) constructs the deterministic Itô isometry and proves density of initial intervals. [Normal](RegularCapacity/Noise/Normal.lean) verifies joint Gaussianity for arbitrary families in the closed span of Brownian observations.
 - [Future](RegularCapacity/Noise/Future.lean) turns each deterministic isometry into a Brownian driver on the same probability space and proves how deterministic integrals transform. Support criteria give the two inclusions between histories.
 
+### Unit-rate normalization by a finite set of clocks
+
+- [Measure](RegularCapacity/Warp/Measure.lean) and [Head](RegularCapacity/Warp/Head.lean) identify the white-noise isometry of an absolutely continuous clock, its action on deterministic intervals and equality of past information under a positive speed.
+- [Deviation](RegularCapacity/Warp/Deviation.lean) proves strong convergence for every square-integrable deterministic input as the density tends to one in L¹. It also bounds one-sided error after normalization.
+- [Speed](RegularCapacity/Slide/Speed.lean), [Riemann](RegularCapacity/Slide/Riemann.lean) and [Mass](RegularCapacity/Slide/Mass.lean) give an alternative smoothing step. If an increasing clock of mass one differs from the identity by at most a², for 0 < a ≤ 1/3, a finite uniform mixture of small deterministic reparametrizations has L¹ density error at most 16a. No modulus of continuity of the density is needed.
+- [Average](RegularCapacity/Slide/Average.lean) controls the effect on mean speed, including the change of time back to unit variance. It gives the identities for independent finite seeds.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
