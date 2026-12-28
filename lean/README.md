@@ -727,6 +727,13 @@ The build uses [MathFin](https://github.com/formal-applied-math/formal-mathfin/t
 - [Speed](RegularCapacity/Slide/Speed.lean), [Riemann](RegularCapacity/Slide/Riemann.lean) and [Mass](RegularCapacity/Slide/Mass.lean) give an alternative smoothing step. If an increasing clock of mass one differs from the identity by at most a², for 0 < a ≤ 1/3, a finite uniform mixture of small deterministic reparametrizations has L¹ density error at most 16a. No modulus of continuity of the density is needed.
 - [Average](RegularCapacity/Slide/Average.lean) controls the effect on mean speed, including the change of time back to unit variance. It gives the identities for independent finite seeds.
 
+### Changing the time of a sign martingale
+
+- [Moments](RegularCapacity/Pulse/Moments.lean) associates an actual Itô integrand to a centered sign known at time one. Its expected value at almost every time is characterized by the covariance with every deterministic noise integral. The norm squared of the predicted sign is the integrated second moment.
+- [Transport](RegularCapacity/Pulse/Transport.lean) constructs changes of driver in both directions. A positive clock preserves the payoff and identifies all the corresponding predictions.
+- [Batch](RegularCapacity/Pulse/Batch.lean) represents finite, independent initial randomization. The unit-rate condition is checked after averaging, with the original branch-specific Itô integrands.
+- [Continuity](RegularCapacity/Pulse/Continuity.lean) proves a quantitative normalization theorem for such mixtures with positive density and small cumulative variance error. The estimate controls the one-sided L² error of the mean and every bounded 1-Lipschitz test at every time. [Sign](RegularCapacity/Warp/Sign.lean) implements the final deterministic change of sign of the driver.
+
 ### Finite grids, perturbations and numerical implications
 
 - [Retiming](RegularCapacity/Variance/Retiming.lean) proves `Retiming.tail_iff_cellwise` for a continuous nonincreasing variance clock and a finite grid. Last level times handle flat pieces. `Retiming.Schedule.norm_bound` uses the covariance inequality on the resampled intervals.
